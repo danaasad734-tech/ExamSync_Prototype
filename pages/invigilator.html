@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ExamSync - Invigilator</title>
+<link rel="stylesheet" href="../css/invigilator.css">
+</head>
+<body>
+
+<div id="login">
+  <div class="login-card">
+    <img src="../images/logo.jpeg" alt="University logo" class="logo-img big">
+    <div class="brand">ExamSync</div>
+    <h2>Invigilator Login</h2>
+    <p class="sub">Sign in to view your exam assignments</p>
+    <label>University ID / Email</label>
+    <input id="uid" placeholder="Enter your university ID">
+    <label>Password</label>
+    <input id="pw" type="password" placeholder="Enter your password" onkeydown="if(event.key==='Enter')login()">
+    <button class="act login-btn" onclick="login()">Login</button>
+    <div class="err" id="err"></div>
+  </div>
+</div>
+
+<aside>
+  <div class="logo">
+    <img src="../images/logo.jpeg" alt="University logo" class="logo-img">
+    ExamSync
+  </div>
+  <div class="nav active" data-p="assign">📋 My Assignments</div>
+  <div class="nav" data-p="attend">✅ Attendance</div>
+  <div class="nav" data-p="incident">⚠️ Report Incident</div>
+  <div class="nav" data-p="swap">🔁 Request Swap</div>
+  <div class="nav" data-p="notif">🔔 Notifications <span class="b" id="nb">2</span></div>
+  <div class="nav" data-p="profile">👤 Profile</div>
+  <div class="sp"></div>
+  <div class="nav" onclick="logout()">🚪 Log out</div>
+</aside>
+
+<main>
+  <header><span></span><div class="user">👤 Invigilator: <b id="uname">-</b></div></header>
+
+  <section id="assign" class="page">
+    <div class="banner"><h2>My Assignments</h2><p>Your upcoming and assigned exams</p></div>
+    <div class="tabs">
+      <div class="tab active" data-f="Upcoming">Upcoming (<span id="cnt">0</span>)</div>
+      <div class="tab" data-f="Completed">Completed</div>
+      <div class="tab" data-f="All">All Assignments</div>
+    </div>
+    <div id="list"></div>
+  </section>
+
+  <section id="attend" class="page hidden">
+    <div class="panel" style="max-width:760px">
+      <h2>Take Attendance</h2>
+      <label>Exam</label><select id="attExam" onchange="renderAtt()"></select>
+      <div id="attBox"></div>
+    </div>
+  </section>
+
+  <section id="incident" class="page hidden">
+    <div class="panel">
+      <h2>Report Incident</h2>
+      <label>Exam</label><select id="incExam"></select>
+      <label>Student ID (optional)</label><input id="incStu">
+      <label>Incident type</label>
+      <select id="incType"><option>Suspected cheating</option><option>Medical emergency</option><option>Disturbance</option><option>Technical problem</option><option>Other</option></select>
+      <label>Description</label><textarea id="incDesc" rows="4"></textarea>
+      <button class="act" style="margin-top:14px" onclick="sendIncident()">Send to Doctor</button>
+      <div class="err" id="incErr"></div>
+    </div>
+  </section>
+
+  <section id="swap" class="page hidden">
+    <div class="panel">
+      <h2>Request Swap</h2>
+      <label>Assignment to swap</label><select id="swExam"></select>
+      <label>Reason</label><textarea id="swReason" rows="3"></textarea>
+      <button class="act" style="margin-top:14px" onclick="sendSwap()">Submit Request</button>
+      <div class="err" id="swErr"></div>
+      <h3 style="margin-top:20px">My requests</h3>
+      <table id="swTable"></table>
+    </div>
+  </section>
+
+  <section id="notif" class="page hidden">
+    <div class="panel"><h2>Notifications</h2><div id="nList"></div></div>
+  </section>
+
+  <section id="profile" class="page hidden">
+    <div class="panel"><h2>Profile</h2>
+      <table><tr><th>Name</th><td id="pName"></td></tr>
+      <tr><th>Role</th><td>Invigilator</td></tr>
+      <tr><th>Faculty</th><td>Information Technology</td></tr></table></div>
+  </section>
+</main>
+
+<div id="toast"></div>
+<script src="../js/invigilator.js"></script>
+</body>
+</html>
