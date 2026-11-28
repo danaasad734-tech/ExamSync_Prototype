@@ -1,0 +1,25 @@
+:root{--navy:#0c2748;--blue:#2f6fed;--bg:#f2f6fc;--text:#1d2b3a;--muted:#6b7a8c}
+*{box-sizing:border-box;margin:0;font-family:Segoe UI,Arial,sans-serif}
+
+body{
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(135deg,#0c2748,#1b4a85);
+  color:var(--text);
+}
+
+.logo-img{display:block;width:64px;height:64px;object-fit:contain;margin:0 auto 8px}
+
+.login-card{background:#fff;width:380px;max-width:92vw;border-radius:16px;padding:32px 30px;text-align:center;box-shadow:0 12px 40px #0006}
+.login-card .logo-img.big{width:84px;height:84px;margin-bottom:6px}
+.login-card .brand{font-size:22px;font-weight:700;color:var(--navy);margin-bottom:18px}
+.login-card h2{font-size:20px;color:var(--navy)}
+.login-card .sub{font-size:13px;color:var(--muted);margin:4px 0 14px}
+.login-card label{display:block;text-align:left;font-size:13px;margin:10px 0 4px;color:var(--muted)}
+.login-card input{width:100%;padding:11px;border:1px solid #cfd9e8;border-radius:8px;font-size:14px}
+
+button.act{border:0;border-radius:8px;padding:7px 12px;cursor:pointer;background:var(--blue);color:#fff;font-size:13px}
+.login-btn{width:100%;margin-top:18px;padding:12px!important;font-size:15px!important}
+
+.err{color:#d62828;font-size:13px;margin-top:8px;min-height:18px}
