@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ExamSync - Manage Halls &amp; Buildings</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/managehalls.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-symbol">
+                <svg viewBox="0 0 40 40">
+                    <path d="M3 13L20 5L37 13L20 21L3 13Z"/>
+                    <path d="M10 17V25C15 30 25 30 30 25V17"/>
+                    <path d="M36 14V25"/>
+                </svg>
+            </div>
+
+            <div class="brand-text">
+                <h2>ExamSync</h2>
+                <span>ADMIN PORTAL</span>
+            </div>
+        </div>
+
+        <div class="university-brand">
+            <img src="../image/hu-logo.jpg"
+                 alt="The Hashemite University Logo"
+                 class="university-logo">
+
+            <div class="university-name">
+                The Hashemite<br>
+                University
+            </div>
+        </div>
+
+        <nav class="nav-menu">
+
+            <a href="Admin-dashboard.html" class="nav-item">
+                <svg viewBox="0 0 24 24">
+                    <rect x="3" y="3" width="8" height="8" rx="1"/>
+                    <rect x="13" y="3" width="8" height="5" rx="1"/>
+                    <rect x="13" y="10" width="8" height="11" rx="1"/>
+                    <rect x="3" y="13" width="8" height="8" rx="1"/>
+                </svg>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="managehalls.html" class="nav-item active">
+                <svg viewBox="0 0 24 24">
+                    <path d="M3 21h18M5 21V7l7-4 7 4v14"/>
+                    <path d="M9 21v-6h6v6M9 9h.01M15 9h.01"/>
+                </svg>
+                <span>Halls &amp; Buildings</span>
+            </a>
+
+            <a href="Timeslots.html" class="nav-item">
+                <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M12 7v5l3 2"/>
+                </svg>
+                <span>Time Slots</span>
+            </a>
+
+            <a href="Examperiods.html" class="nav-item">
+                <svg viewBox="0 0 24 24">
+                    <rect x="3" y="4" width="18" height="17" rx="2"/>
+                    <path d="M16 2v4M8 2v4M3 10h18"/>
+                </svg>
+                <span>Exam Periods</span>
+            </a>
+
+            <!-- REPORTS -->
+            <details class="nav-dropdown">
+
+                <summary class="nav-item dropdown-trigger">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M4 19V5M10 19V9M16 19V3M22 19V12"/>
+                    </svg>
+
+                    <span>Reports</span>
+
+                    <svg class="dropdown-arrow" viewBox="0 0 24 24">
+                        <path d="M6 9l6 6 6-6"/>
+                    </svg>
+                </summary>
+
+                <div class="submenu">
+
+                    <a href="bookedhalls.html" class="submenu-item">
+                        <span class="submenu-dot"></span>
+                        Booked Halls
+                    </a>
+
+                    <a href="availablehalls.html" class="submenu-item">
+                        <span class="submenu-dot"></span>
+                        Available Halls
+                    </a>
+
+                </div>
+
+            </details>
+
+            <a href="#" class="nav-item">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/>
+                    <path d="m19.4 15 .1.1a1.8 1.8 0 0 1-2.5 2.5l-.1-.1a1.8 1.8 0 0 0-3 .9v.2a1.8 1.8 0 0 1-3.6 0v-.2a1.8 1.8 0 0 0-3-.9l-.1.1a1.8 1.8 0 0 1-2.5-2.5l.1-.1a1.8 1.8 0 0 0-.9-3h-.2a1.8 1.8 0 0 1 0-3.6h.2a1.8 1.8 0 0 0 .9-3l-.1-.1a1.8 1.8 0 0 1 2.5-2.5l.1.1a1.8 1.8 0 0 0 3-.9v-.2a1.8 1.8 0 0 1 3.6 0v.2a1.8 1.8 0 0 0 3 .9l.1-.1a1.8 1.8 0 0 1 2.5 2.5l-.1.1a1.8 1.8 0 0 0 .9 3h.2a1.8 1.8 0 0 1 0 3.6h-.2a1.8 1.8 0 0 0-.9 3Z"/>
+                </svg>
+                <span>Settings</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="footer-line"></div>
+            <span>ExamSync © 2026</span>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="page-heading">
+                <h2>Admin Portal</h2>
+            </div>
+
+            <div class="profile">
+                <div class="profile-icon">A</div>
+
+                <div class="profile-info">
+                    <strong>Admin</strong>
+                    <span>Administrator</span>
+                </div>
+
+                <span class="profile-arrow">⌄</span>
+            </div>
+
+        </header>
+
+        <!-- MANAGE HALLS PAGE -->
+        <section class="manage-page">
+
+            <div class="manage-banner">
+
+                <div class="manage-banner-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M3 21h18"/>
+                        <path d="M5 21V7l7-4 7 4v14"/>
+                        <path d="M9 21v-5h6v5"/>
+                        <path d="M8 9h.01M16 9h.01M8 12h.01M16 12h.01"/>
+                    </svg>
+                </div>
+
+                <div>
+                    <h1>Manage Halls &amp; Buildings</h1>
+                    <p>Add, edit, and manage examination halls and buildings.</p>
+                </div>
+
+            </div>
+
+            <!-- CONTENT -->
+            <div class="manage-content">
+
+                <!-- TABLE -->
+                <div class="manage-card">
+
+                    <div class="table-top">
+
+                        <h3 id="tableTitle">Halls (5)</h3>
+
+                        <div class="search-box">
+                            <svg viewBox="0 0 24 24">
+                                <circle cx="11" cy="11" r="7"/>
+                                <path d="m16 16 5 5"/>
+                            </svg>
+
+                            <input
+                                type="text"
+                                id="searchInput"
+                                placeholder="Search hall, building..."
+                            >
+                        </div>
+
+                    </div>
+
+                    <div class="table-wrapper">
+
+                        <table class="manage-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Hall</th>
+                                    <th>Building</th>
+                                    <th>Capacity</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="tableBody"></tbody>
+
+                        </table>
+
+                    </div>
+
+                    <div class="table-footer">
+
+                        <span class="showing-text" id="showingText">
+                            Showing 1-5 of 5
+                        </span>
+
+                        <div class="pagination">
+                            <button class="page-btn" type="button" disabled>‹</button>
+                            <button class="page-btn active" type="button">1</button>
+                            <button class="page-btn" type="button" disabled>›</button>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- ADD / EDIT FORM -->
+                <div class="manage-card">
+
+                    <div class="form-heading">
+
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 16V4"/>
+                            <path d="m7 9 5-5 5 5"/>
+                            <path d="M4 16v4h16v-4"/>
+                        </svg>
+
+                        <h3 id="formTitle">Add / Edit Hall</h3>
+
+                    </div>
+
+                    <form id="hallForm">
+
+                        <div class="form-group">
+                            <label for="buildingSelect">
+                                Building <span class="required">*</span>
+                            </label>
+
+                            <select id="buildingSelect" required>
+                                <option value="Building A">Building A</option>
+                                <option value="Building B">Building B</option>
+                                <option value="Building C">Building C</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="hallCode">
+                                Hall Code <span class="required">*</span>
+                            </label>
+
+                            <input
+                                type="text"
+                                id="hallCode"
+                                placeholder="Enter hall code"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="capacity">
+                                Capacity <span class="required">*</span>
+                            </label>
+
+                            <input
+                                type="number"
+                                id="capacity"
+                                min="1"
+                                placeholder="Enter capacity"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-buttons">
+
+                            <button class="save-btn" type="submit">
+                                Save
+                            </button>
+
+                            <button class="cancel-btn"
+                                    type="button"
+                                    id="cancelBtn">
+                                Cancel
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script>
+
+    let halls = [
+        { code: "A101", building: "Building A", capacity: 120 },
+        { code: "A102", building: "Building A", capacity: 80 },
+        { code: "A103", building: "Building A", capacity: 150 },
+        { code: "B201", building: "Building B", capacity: 100 },
+        { code: "B202", building: "Building B", capacity: 120 }
+    ];
+
+    let editingIndex = -1;
+
+    const tableBody = document.getElementById("tableBody");
+    const tableTitle = document.getElementById("tableTitle");
+    const searchInput = document.getElementById("searchInput");
+    const showingText = document.getElementById("showingText");
+    const hallForm = document.getElementById("hallForm");
+    const hallCode = document.getElementById("hallCode");
+    const buildingSelect = document.getElementById("buildingSelect");
+    const capacityInput = document.getElementById("capacity");
+
+    function renderTable() {
+
+        const searchValue = searchInput.value.toLowerCase();
+
+        const filtered = halls.filter(hall =>
+            hall.code.toLowerCase().includes(searchValue) ||
+            hall.building.toLowerCase().includes(searchValue)
+        );
+
+        tableTitle.textContent = `Halls (${halls.length})`;
+        tableBody.innerHTML = "";
+
+        filtered.forEach(hall => {
+
+            const index = halls.indexOf(hall);
+
+            tableBody.innerHTML += `
+                <tr>
+                    <td>${hall.code}</td>
+                    <td>${hall.building}</td>
+                    <td>${hall.capacity}</td>
+                    <td>
+                        <div class="actions">
+
+                            <button class="action-btn edit-btn"
+                                type="button"
+                                onclick="editHall(${index})">
+                                ✎
+                            </button>
+
+                            <button class="action-btn delete-btn"
+                                type="button"
+                                onclick="deleteHall(${index})">
+                                🗑
+                            </button>
+
+                        </div>
+                    </td>
+                </tr>
+            `;
+        });
+
+        if (filtered.length === 0) {
+
+            tableBody.innerHTML = `
+                <tr>
+                    <td colspan="4" class="empty-message">
+                        No halls found
+                    </td>
+                </tr>
+            `;
+        }
+
+        showingText.textContent =
+            `Showing ${filtered.length} of ${halls.length}`;
+    }
+
+    function editHall(index) {
+
+        editingIndex = index;
+
+        const hall = halls[index];
+
+        buildingSelect.value = hall.building;
+        hallCode.value = hall.code;
+        capacityInput.value = hall.capacity;
+
+        document.getElementById("formTitle").textContent = "Edit Hall";
+    }
+
+    function deleteHall(index) {
+
+        const confirmed = confirm(
+            "Are you sure you want to delete this hall?"
+        );
+
+        if (!confirmed) return;
+
+        halls.splice(index, 1);
+
+        resetForm();
+        renderTable();
+    }
+
+    function resetForm() {
+
+        hallForm.reset();
+        editingIndex = -1;
+
+        document.getElementById("formTitle").textContent =
+            "Add / Edit Hall";
+    }
+
+    hallForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const code = hallCode.value.trim();
+        const capacity = Number(capacityInput.value);
+
+        if (!code || capacity < 1) return;
+
+        const newHall = {
+            code: code,
+            building: buildingSelect.value,
+            capacity: capacity
+        };
+
+        if (editingIndex >= 0) {
+            halls[editingIndex] = newHall;
+        } else {
+            halls.push(newHall);
+        }
+
+        resetForm();
+        renderTable();
+    });
+
+    document.getElementById("cancelBtn")
+        .addEventListener("click", resetForm);
+
+    searchInput.addEventListener("input", renderTable);
+
+    renderTable();
+
+</script>
+
+</body>
+</html>
