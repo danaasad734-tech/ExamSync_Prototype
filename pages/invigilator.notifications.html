@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ExamSync - Notifications</title>
+<link rel="stylesheet" href="../css/invigilator.my-assignments.css">
+<link rel="stylesheet" href="../css/invigilator.notifications.css">
+</head>
+<body>
+
+<aside>
+  <div class="logo">
+    <img src="../images/logo.jpeg" alt="University logo" class="logo-img">
+    ExamSync
+  </div>
+  <div class="nav" onclick="location.href='invigilator.my-assignments.html'">📋 My Assignments</div>
+  <div class="nav" onclick="location.href='invigilator.attendance.html'">✅ Attendance</div>
+  <div class="nav" onclick="location.href='invigilator.incident.html'">⚠️ Report Incident</div>
+  <div class="nav" onclick="location.href='invigilator.swap.html'">🔁 Request Swap</div>
+  <div class="nav active" onclick="location.href='invigilator.notifications.html'">🔔 Notifications</div>
+  <div class="nav" onclick="location.href='invigilator.my-assignments.html#profile'">👤 Profile</div>
+  <div class="sp"></div>
+  <div class="nav" onclick="logout()">🚪 Log out</div>
+</aside>
+
+<main>
+  <div class="topbar">
+    <h1>Notifications</h1>
+    <div class="user">👤 Invigilator: <b id="uname">-</b></div>
+  </div>
+
+  <div class="n-head">
+    <div class="bell">🔔</div>
+    <div>
+      <h2>My Notifications</h2>
+      <p>Updates about your exam duties and requests.</p>
+    </div>
+  </div>
+
+  <div class="mark-all" id="markAll" onclick="markAll()">Mark all as read</div>
+
+  <div id="nList"></div>
+</main>
+
+<div id="toast"></div>
+<script src="../js/invigilator.notifications.js"></script>
+</body>
+</html>

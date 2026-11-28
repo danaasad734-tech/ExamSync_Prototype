@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ExamSync - Request Swap</title>
+<link rel="stylesheet" href="../css/invigilator.my-assignments.css">
+<link rel="stylesheet" href="../css/invigilator.swap.css">
+</head>
+<body>
+
+<aside>
+  <div class="logo">
+    <img src="../images/logo.jpeg" alt="University logo" class="logo-img">
+    ExamSync
+  </div>
+  <div class="nav" onclick="location.href='invigilator.my-assignments.html'">📋 My Assignments</div>
+  <div class="nav" onclick="location.href='invigilator.attendance.html'">✅ Attendance</div>
+  <div class="nav" onclick="location.href='invigilator.incident.html'">⚠️ Report Incident</div>
+  <div class="nav active" onclick="location.href='invigilator.swap.html'">🔁 Request Swap</div>
+  <div class="nav" onclick="location.href='invigilator.my-assignments.html#notif'">🔔 Notifications</div>
+  <div class="nav" onclick="location.href='invigilator.my-assignments.html#profile'">👤 Profile</div>
+  <div class="sp"></div>
+  <div class="nav" onclick="logout()">🚪 Log out</div>
+</aside>
+
+<main>
+  <div class="topbar">
+    <h1>Request Swap</h1>
+    <div class="user">👤 Invigilator: <b id="uname">-</b></div>
+  </div>
+
+  <div class="swap-head">
+    <div class="arrows">⇄</div>
+    <div>
+      <h2>Request a Duty Swap</h2>
+      <p>Ask to exchange this exam assignment with another invigilator.</p>
+    </div>
+  </div>
+
+  <div class="frm">
+    <label>Exam to Swap <span class="req">*</span></label>
+    <select id="swExam"></select>
+
+    <label>Reason <span class="req">*</span></label>
+    <textarea id="swReason" placeholder="Provide a reason for the swap request..."></textarea>
+
+    <label>Replacement Invigilator <span class="opt-txt">(Optional)</span></label>
+    <select id="swRep"></select>
+
+    <div class="info-line">ⓘ Your request will be sent for approval by the exam administration.</div>
+
+    <div class="err" id="swErr"></div>
+
+    <div class="btn-row">
+      <button class="btn-cancel" onclick="cancelSwap()">Cancel</button>
+      <button class="btn-submit" onclick="submitSwap()">➤ Submit Request</button>
+    </div>
+  </div>
+</main>
+
+<div id="toast"></div>
+<script src="../js/invigilator.swap.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ExamSync - Exam Details</title>
+<link rel="stylesheet" href="../css/invigilator.my-assignments.css">
+<link rel="stylesheet" href="../css/invigilator.exam-details.css">
+</head>
+<body>
+
+<aside>
+  <div class="logo">
+    <img src="../images/logo.jpeg" alt="University logo" class="logo-img">
+    ExamSync
+  </div>
+  <div class="nav active" onclick="location.href='invigilator.my-assignments.html'">📋 My Assignments</div>
+  <div class="nav" onclick="location.href='invigilator.my-assignments.html#attend'">✅ Attendance</div>
+  <div class="nav" onclick="location.href='invigilator.my-assignments.html#incident'">⚠️ Report Incident</div>
+  <div class="nav" onclick="location.href='invigilator.my-assignments.html#swap'">🔁 Request Swap</div>
+  <div class="nav" onclick="location.href='invigilator.my-assignments.html#notif'">🔔 Notifications</div>
+  <div class="nav" onclick="location.href='invigilator.my-assignments.html#profile'">👤 Profile</div>
+  <div class="sp"></div>
+  <div class="nav" onclick="logout()">🚪 Log out</div>
+</aside>
+
+<main>
+  <div class="topbar">
+    <div class="back-title">
+      <span class="back" onclick="location.href='invigilator.my-assignments.html'">←</span>
+      <h1>Exam Details</h1>
+    </div>
+    <div class="user">👤 Invigilator: <b id="uname">-</b></div>
+  </div>
+
+  <div class="exam-head">
+    <div class="cap">🎓</div>
+    <div class="eh-text">
+      <h2 id="course">-</h2>
+      <p>Exam Details &amp; Room Information</p>
+    </div>
+    <span class="badge" id="status">-</span>
+  </div>
+
+  <div class="exam-body">
+    <div class="col">
+      <div class="row"><div class="ico">📅</div><div><small>Date</small><b id="date"></b></div></div>
+      <div class="row"><div class="ico">🕒</div><div><small>Time</small><b id="time"></b></div></div>
+      <div class="row"><div class="ico">📖</div><div><small>Course Code</small><b id="code"></b></div></div>
+      <div class="row"><div class="ico">👥</div><div><small>Section</small><b id="section"></b></div></div>
+    </div>
+
+    <div class="col room">
+      <h3>📍 Room Information</h3>
+      <div class="room-box">
+        <div class="rrow"><span>Room:</span><b id="room"></b></div>
+        <div class="rrow"><span>Building:</span><b id="building"></b></div>
+        <div class="rrow"><span>Capacity:</span><b id="capacity"></b></div>
+      </div>
+    </div>
+  </div>
+
+  <button id="checkBtn" class="checkin" onclick="checkIn()">✔ Confirm Check-in</button>
+  <div class="err" id="ckMsg"></div>
+</main>
+
+<div id="toast"></div>
+<script src="../js/invigilator.exam-details.js"></script>
+</body>
+</html>

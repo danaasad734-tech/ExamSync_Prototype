@@ -53,3 +53,4 @@ th,td{padding:9px;border-bottom:1px solid #e6ecf5;text-align:left}
 .hidden{display:none!important}
 .err{color:#d62828;font-size:13px;margin-top:8px;min-height:18px}
 #toast{position:fixed;bottom:20px;right:20px;background:var(--navy);color:#fff;padding:12px 18px;border-radius:10px;display:none}
+.card{cursor:pointer}

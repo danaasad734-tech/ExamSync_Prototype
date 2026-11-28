@@ -10,6 +10,24 @@ var exams = [
   {id:3, course:"Computer Networks", date:"Thu, Nov 27, 2026", time:"12:30 PM - 3:00 PM", room:"C-301", status:"Confirmed", checked:true, done:false},
   {id:4, course:"Operating Systems", date:"Sun, Nov 15, 2026", time:"9:00 AM - 11:00 AM", room:"A-110", status:"Completed", checked:true, done:true}
 ];
+var savedState = JSON.parse(sessionStorage.getItem("examState") || "{}");
+exams.forEach(function(e){
+  if(savedState[e.id]){
+    e.checked = savedState[e.id].checked;
+    e.status  = savedState[e.id].status;
+    e.done    = savedState[e.id].done;
+  }
+});
+
+function saveState(){
+  var s = {};
+  exams.forEach(function(e){ s[e.id] = {checked:e.checked, status:e.status, done:e.done}; });
+  sessionStorage.setItem("examState", JSON.stringify(s));
+}
+
+function openExam(id){
+  window.location.href = "invigilator.exam-details.html?id=" + id;
+}
 
 var students = [
   {id:"2332838", name:"Dana Asad"},
@@ -84,9 +102,9 @@ function renderList(){
 
     var btn = "";
     if(!e.done && !e.checked){
-      btn = '<button class="act" onclick="checkIn(' + e.id + ')">Confirm check-in</button>';
+      btn = '<button class="act" onclick="event.stopPropagation();checkIn(' + e.id + ')">Confirm check-in</button>';
     }
-    html += '<div class="card">';
+    html += '<div class="card" onclick="openExam(' + e.id + ')">';
     html += '<div class="ic">🎓</div>';
     html += '<div class="info">';
     html += '<h3>' + e.course + '</h3>';
@@ -107,6 +125,7 @@ function checkIn(id){
   var e = exams.find(function(x){ return x.id === id; });
   e.checked = true;
   e.status = "Confirmed";
+  saveState();
   notifs.unshift({t:"Check-in confirmed for " + e.course, unread:true});
   toast("Check-in confirmed");
   render();
@@ -156,6 +175,7 @@ function saveAtt(id){
   var e = exams.find(function(x){ return x.id === id; });
   e.done = true;
   e.status = "Completed";
+  saveState();
   toast("Attendance saved, exam completed");
   render();
   renderAtt();
@@ -232,3 +252,25 @@ function render(){
 }
 
 render();
+if(window.location.hash){
+  var target = document.querySelector('.nav[data-p="' + window.location.hash.slice(1) + '"]');
+  if(target){ target.click(); }
+}
+document.querySelector('.nav[data-p="attend"]').onclick = function(){
+  window.location.href = "invigilator.attendance.html";
+};
+document.querySelectorAll(".nav").forEach(function(n){
+  if(n.textContent.indexOf("Report Incident") > -1){
+    n.onclick = function(){ window.location.href = "invigilator.incident.html"; };
+  }
+});
+document.querySelectorAll(".nav").forEach(function(n){
+  if(n.textContent.indexOf("Request Swap") > -1){
+    n.onclick = function(){ window.location.href = "invigilator.swap.html"; };
+  }
+});
+document.querySelectorAll(".nav").forEach(function(n){
+  if(n.textContent.indexOf("Notifications") > -1){
+    n.onclick = function(){ window.location.href = "invigilator.notifications.html"; };
+  }
+});
