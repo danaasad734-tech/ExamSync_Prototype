@@ -1,0 +1,306 @@
+
+/* =========================================
+   EXAMSYNC - BOOKED HALLS REPORT
+========================================= */
+
+/* PAGE */
+
+.booked-halls-page {
+    padding: 0 13px 22px;
+}
+
+/* PAGE BANNER */
+
+.booked-banner {
+    min-height: 105px;
+    padding: 18px 22px;
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    background: linear-gradient(110deg, #e6f0ff, #d6eaff);
+    margin-bottom: 12px;
+}
+
+.booked-banner-icon {
+    width: 38px;
+    height: 38px;
+    color: #174d7e;
+    flex-shrink: 0;
+}
+
+.booked-banner-icon svg {
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.booked-banner-text h1 {
+    font-size: 23px;
+    color: #142b4b;
+    margin-bottom: 5px;
+}
+
+.booked-banner-text p {
+    font-size: 12px;
+    color: #435b78;
+    line-height: 1.5;
+}
+
+/* REPORT FILTERS */
+
+.report-filters {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr 1fr auto;
+    align-items: end;
+    gap: 11px;
+    margin: 0 3px 18px;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.filter-group label {
+    font-size: 10px;
+    font-weight: bold;
+    color: #263b55;
+}
+
+.filter-group input,
+.filter-group select {
+    width: 100%;
+    min-width: 0;
+    height: 36px;
+    padding: 0 9px;
+    border: 1px solid #cbd6e3;
+    border-radius: 6px;
+    background: #fff;
+    color: #263b55;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 10px;
+    outline: none;
+}
+
+.filter-group input:focus,
+.filter-group select:focus {
+    border-color: #3978ad;
+    box-shadow: 0 0 0 2px rgba(57,120,173,.1);
+}
+
+/* GENERATE BUTTON */
+
+.generate-report-btn {
+    height: 36px;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: 1px solid #ffca50;
+    border-radius: 7px;
+    background: #ffca50;
+    color: #14213d;
+    font-size: 10px;
+    font-weight: bold;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.generate-report-btn svg {
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+.generate-report-btn:hover {
+    background: #f4b92f;
+    border-color: #f4b92f;
+}
+
+/* REPORT CARD */
+
+.booked-report-card {
+    background: #fff;
+    border: 1px solid #e1e9f2;
+    border-radius: 11px;
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(25,55,90,.06);
+}
+
+/* REPORT HEADER */
+
+.booked-report-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 14px;
+    background: #f8fbff;
+}
+
+.report-heading {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+}
+
+.report-heading svg {
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: #174d7e;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+}
+
+.report-heading h3 {
+    font-size: 12px;
+    color: #14213d;
+    line-height: 1.5;
+}
+
+.total-badge {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: #fff5d8;
+    color: #263b55;
+    font-size: 10px;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.total-badge strong {
+    color: #14213d;
+}
+
+/* TABLE */
+
+.booked-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.booked-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.booked-table th {
+    padding: 11px 13px;
+    background: #e9f2fa;
+    color: #263b55;
+    font-size: 11px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.booked-table td {
+    padding: 10px 13px;
+    border-bottom: 1px solid #e8edf3;
+    color: #26364b;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.booked-table tbody tr {
+    transition: background .2s ease;
+}
+
+.booked-table tbody tr:hover {
+    background: #f5f9fd;
+}
+
+.booked-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* NO RESULTS */
+
+.no-results {
+    display: none;
+    padding: 20px;
+    text-align: center;
+    color: #75849a;
+    font-size: 11px;
+}
+
+/* REPORTS SUBMENU ACTIVE ITEM */
+
+.submenu-item.active-submenu {
+    background: #ffca50;
+    color: #14213d;
+    font-weight: bold;
+}
+
+.submenu-item.active-submenu .submenu-dot {
+    background: #14213d;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 950px) {
+
+    .report-filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .generate-report-btn {
+        width: 100%;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .booked-banner {
+        padding: 16px;
+        gap: 12px;
+    }
+
+    .booked-banner-icon {
+        width: 31px;
+        height: 31px;
+    }
+
+    .booked-banner-text h1 {
+        font-size: 19px;
+    }
+
+    .booked-banner-text p {
+        font-size: 11px;
+    }
+
+    .report-filters {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .booked-report-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .booked-table th,
+    .booked-table td {
+        padding: 10px 9px;
+    }
+
+}

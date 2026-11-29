@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExamSync - Admin Portal</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-symbol">
+                <svg viewBox="0 0 40 40">
+                    <path d="M3 13L20 5L37 13L20 21L3 13Z"/>
+                    <path d="M10 17V25C15 30 25 30 30 25V17"/>
+                    <path d="M36 14V25"/>
+                </svg>
+            </div>
+
+            <div class="brand-text">
+                <h2>ExamSync</h2>
+                <span>ADMIN PORTAL</span>
+            </div>
+        </div>
+
+        <div class="university-brand">
+            <img src="../image/hu-logo.jpg"
+                 alt="The Hashemite University Logo"
+                 class="university-logo">
+
+            <div class="university-name">
+                The Hashemite<br>
+                University
+            </div>
+        </div>
+
+        <nav class="nav-menu">
+
+            <!-- DASHBOARD -->
+            <a href="Admin-dashboard.html" class="nav-item active">
+                <svg viewBox="0 0 24 24">
+                    <rect x="3" y="3" width="8" height="8" rx="1"/>
+                    <rect x="13" y="3" width="8" height="5" rx="1"/>
+                    <rect x="13" y="10" width="8" height="11" rx="1"/>
+                    <rect x="3" y="13" width="8" height="8" rx="1"/>
+                </svg>
+                <span>Dashboard</span>
+            </a>
+
+            <!-- HALLS -->
+            <a href="managehalls.html" class="nav-item">
+                <svg viewBox="0 0 24 24">
+                    <path d="M3 21h18M5 21V7l7-4 7 4v14"/>
+                    <path d="M9 21v-6h6v6M9 9h.01M15 9h.01"/>
+                </svg>
+                <span>Halls &amp; Buildings</span>
+            </a>
+
+            <!-- TIME SLOTS -->
+            <a href="Timeslots.html" class="nav-item">
+                <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M12 7v5l3 2"/>
+                </svg>
+                <span>Time Slots</span>
+            </a>
+
+            <!-- EXAM PERIODS -->
+           <a href="Examperiods.html" class="nav-item">
+                <svg viewBox="0 0 24 24">
+                    <rect x="3" y="4" width="18" height="17" rx="2"/>
+                    <path d="M16 2v4M8 2v4M3 10h18"/>
+                </svg>
+                <span>Exam Periods</span>
+            </a>
+
+            <!-- REPORTS DROPDOWN -->
+            <details class="nav-dropdown">
+
+                <summary class="nav-item dropdown-trigger">
+
+                    <svg viewBox="0 0 24 24">
+                        <path d="M4 19V5M10 19V9M16 19V3M22 19V12"/>
+                    </svg>
+
+                    <span>Reports</span>
+
+                    <svg class="dropdown-arrow" viewBox="0 0 24 24">
+                        <path d="M6 9l6 6 6-6"/>
+                    </svg>
+
+                </summary>
+
+                <div class="submenu">
+
+                    <a href="bookedhalls.html" class="submenu-item">
+                       <span class="submenu-dot"></span>
+                         Booked Halls
+                          </a>
+
+          <a href="availablehalls.html" class="submenu-item">
+             <span class="submenu-dot"></span>
+                 Available Halls
+                </a>
+                </div>
+
+            </details>
+
+            <!-- SETTINGS -->
+            <a href="#" class="nav-item">
+
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/>
+                    <path d="m19.4 15 .1.1a1.8 1.8 0 0 1-2.5 2.5l-.1-.1a1.8 1.8 0 0 0-3 .9v.2a1.8 1.8 0 0 1-3.6 0v-.2a1.8 1.8 0 0 0-3-.9l-.1.1a1.8 1.8 0 0 1-2.5-2.5l.1-.1a1.8 1.8 0 0 0-.9-3h-.2a1.8 1.8 0 0 1 0-3.6h.2a1.8 1.8 0 0 0 .9-3l-.1-.1a1.8 1.8 0 0 1 2.5-2.5l.1.1a1.8 1.8 0 0 0 3-.9v-.2a1.8 1.8 0 0 1 3.6 0v.2a1.8 1.8 0 0 0 3 .9l.1-.1a1.8 1.8 0 0 1 2.5 2.5l-.1.1a1.8 1.8 0 0 0 .9 3h.2a1.8 1.8 0 0 1 0 3.6h-.2a1.8 1.8 0 0 0-.9 3Z"/>
+                </svg>
+
+                <span>Settings</span>
+
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="footer-line"></div>
+            <span>ExamSync © 2026</span>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+
+            <div class="page-heading">
+                <h2>Admin Portal</h2>
+            </div>
+
+            <div class="profile">
+                <div class="profile-icon">A</div>
+
+                <div class="profile-info">
+                    <strong>Admin</strong>
+                    <span>Administrator</span>
+                </div>
+
+                <span class="profile-arrow">⌄</span>
+            </div>
+
+        </header>
+
+        <!-- DASHBOARD -->
+        <section class="dashboard">
+
+            <!-- WELCOME BANNER -->
+            <div class="welcome-section">
+
+                <div class="welcome-icon">
+                    <svg viewBox="0 0 40 40">
+                        <rect x="5" y="19" width="6" height="16" rx="1"/>
+                        <rect x="17" y="9" width="6" height="26" rx="1"/>
+                        <rect x="29" y="3" width="6" height="32" rx="1"/>
+                    </svg>
+                </div>
+
+                <div class="welcome-text">
+                    <h1>Admin Dashboard</h1>
+                    <p>
+                        Overview of exam center halls, schedules, and quick actions.
+                    </p>
+                </div>
+
+                <div class="welcome-decoration">
+                    <svg viewBox="0 0 180 140" fill="none">
+                        <path d="M15 125V52L90 12L165 52V125"
+                              stroke="currentColor" stroke-width="5" opacity=".35"/>
+                        <path d="M35 125V63L90 34L145 63V125"
+                              stroke="currentColor" stroke-width="4" opacity=".35"/>
+                        <path d="M70 125V91C70 65 110 65 110 91V125"
+                              stroke="currentColor" stroke-width="4" opacity=".4"/>
+                        <path d="M90 12V0M15 52L0 60M165 52L180 60"
+                              stroke="currentColor" stroke-width="4" opacity=".35"/>
+                        <path d="M25 78H155M25 96H155"
+                              stroke="currentColor" stroke-width="3" opacity=".25"/>
+                    </svg>
+                </div>
+
+            </div>
+
+            <!-- STATISTICS -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon halls-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M3 21h18M5 21V7l7-4 7 4v14"/>
+                            <path d="M9 21v-6h6v6M9 9h.01M15 9h.01"/>
+                        </svg>
+                    </div>
+
+                    <div class="stat-info">
+                        <h2>72</h2>
+                        <p>Total Halls</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon capacity-icon">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="9" cy="8" r="4"/>
+                            <path d="M2 21v-2a7 7 0 0 1 14 0v2"/>
+                            <path d="M16 4a4 4 0 0 1 0 8"/>
+                            <path d="M19 14a6 6 0 0 1 3 5v2"/>
+                        </svg>
+                    </div>
+
+                    <div class="stat-info">
+                        <h2>5,840</h2>
+                        <p>Total Capacity</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- DASHBOARD PANELS -->
+            <div class="panels-grid">
+
+                <!-- HALL OCCUPANCY -->
+                <div class="panel occupancy-panel">
+
+                    <div class="panel-header">
+                        <h3>
+                            <span class="heading-icon occupancy-heading-icon">
+                                <svg viewBox="0 0 24 24"
+                                     width="19"
+                                     height="19"
+                                     fill="none"
+                                     stroke="currentColor"
+                                     stroke-width="1.8"
+                                     stroke-linecap="round"
+                                     stroke-linejoin="round">
+                                    <path d="M3 21h18"/>
+                                    <path d="M5 21V7l7-4 7 4v14"/>
+                                    <path d="M9 21v-5h6v5"/>
+                                    <path d="M8 9h.01M16 9h.01M8 12h.01M16 12h.01"/>
+                                </svg>
+                            </span>
+                            Hall Occupancy
+                        </h3>
+                    </div>
+
+                    <div class="chart-content">
+
+                        <div class="donut-chart">
+                            <div class="chart-center">
+                                <strong>68%</strong>
+                                <span>Occupied</span>
+                            </div>
+                        </div>
+
+                        <div class="legend">
+                            <div class="legend-item">
+                                <span class="legend-color occupied"></span>
+                                <span>Occupied (49)</span>
+                            </div>
+
+                            <div class="legend-item">
+                                <span class="legend-color available"></span>
+                                <span>Available (23)</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- UPCOMING EXAM PERIODS -->
+                <div class="panel periods-panel">
+
+                    <div class="panel-header">
+                        <h3>
+                            <span class="heading-icon">▦</span>
+                            Upcoming Exam Periods
+                        </h3>
+                    </div>
+
+                    <div class="period-list">
+
+                        <div class="period-item">
+                            <span class="period-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <rect x="3" y="5" width="18" height="16" rx="2"/>
+                                    <path d="M16 3v4M8 3v4M3 10h18"/>
+                                    <path d="M8 14h.01M12 14h.01M16 14h.01M8 17h.01"/>
+                                </svg>
+                            </span>
+                            <div class="period-details">
+                                <strong>First Exam</strong>
+                                <span>February 3 – February 7</span>
+                            </div>
+                            <span class="period-number">01</span>
+                        </div>
+
+                        <div class="period-item">
+                            <span class="period-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <rect x="3" y="5" width="18" height="16" rx="2"/>
+                                    <path d="M16 3v4M8 3v4M3 10h18"/>
+                                    <path d="M8 14h.01M12 14h.01M16 14h.01M8 17h.01"/>
+                                </svg>
+                            </span>
+                            <div class="period-details">
+                                <strong>Midterm</strong>
+                                <span>March 10 – March 14</span>
+                            </div>
+                            <span class="period-number">02</span>
+                        </div>
+
+                        <div class="period-item">
+                            <span class="period-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <rect x="3" y="5" width="18" height="16" rx="2"/>
+                                    <path d="M16 3v4M8 3v4M3 10h18"/>
+                                    <path d="M8 14h.01M12 14h.01M16 14h.01M8 17h.01"/>
+                                </svg>
+                            </span>
+                            <div class="period-details">
+                                <strong>Second Exam</strong>
+                                <span>April 21 – April 25</span>
+                            </div>
+                            <span class="period-number">03</span>
+                        </div>
+
+                        <div class="period-item">
+                            <span class="period-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <rect x="3" y="5" width="18" height="16" rx="2"/>
+                                    <path d="M16 3v4M8 3v4M3 10h18"/>
+                                    <path d="M8 14h.01M12 14h.01M16 14h.01M8 17h.01"/>
+                                </svg>
+                            </span>
+                            <div class="period-details">
+                                <strong>Final</strong>
+                                <span>May 25 – June 5</span>
+                            </div>
+                            <span class="period-number">04</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

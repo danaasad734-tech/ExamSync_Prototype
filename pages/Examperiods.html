@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ExamSync - Exam Periods</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/Examperiods.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-symbol">
+                <svg viewBox="0 0 40 40">
+                    <path d="M3 13L20 5L37 13L20 21L3 13Z"/>
+                    <path d="M10 17V25C15 30 25 30 30 25V17"/>
+                    <path d="M36 14V25"/>
+                </svg>
+            </div>
+
+            <div class="brand-text">
+                <h2>ExamSync</h2>
+                <span>ADMIN PORTAL</span>
+            </div>
+        </div>
+
+        <div class="university-brand">
+            <img src="../image/hu-logo.jpg"
+                 alt="The Hashemite University Logo"
+                 class="university-logo">
+
+            <div class="university-name">
+                The Hashemite<br>
+                University
+            </div>
+        </div>
+
+        <nav class="nav-menu">
+
+            <!-- DASHBOARD -->
+            <a href="Admin-dashboard.html" class="nav-item">
+                <svg viewBox="0 0 24 24">
+                    <rect x="3" y="3" width="8" height="8" rx="1"/>
+                    <rect x="13" y="3" width="8" height="5" rx="1"/>
+                    <rect x="13" y="10" width="8" height="11" rx="1"/>
+                    <rect x="3" y="13" width="8" height="8" rx="1"/>
+                </svg>
+                <span>Dashboard</span>
+            </a>
+
+            <!-- HALLS -->
+            <a href="managehalls.html" class="nav-item">
+                <svg viewBox="0 0 24 24">
+                    <path d="M3 21h18M5 21V7l7-4 7 4v14"/>
+                    <path d="M9 21v-6h6v6M9 9h.01M15 9h.01"/>
+                </svg>
+                <span>Halls &amp; Buildings</span>
+            </a>
+
+            <!-- TIME SLOTS -->
+            <a href="Timeslots.html" class="nav-item">
+                <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M12 7v5l3 2"/>
+                </svg>
+                <span>Time Slots</span>
+            </a>
+
+            <!-- EXAM PERIODS -->
+            <a href="Examperiods.html" class="nav-item active">
+                <svg viewBox="0 0 24 24">
+                    <rect x="3" y="4" width="18" height="17" rx="2"/>
+                    <path d="M16 2v4M8 2v4M3 10h18"/>
+                    <path d="M8 14h.01M12 14h.01M16 14h.01"/>
+                </svg>
+                <span>Exam Periods</span>
+            </a>
+
+            <!-- REPORTS -->
+            <details class="nav-dropdown">
+
+                <summary class="nav-item dropdown-trigger">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M4 19V5M10 19V9M16 19V3M22 19V12"/>
+                    </svg>
+
+                    <span>Reports</span>
+
+                    <svg class="dropdown-arrow" viewBox="0 0 24 24">
+                        <path d="M6 9l6 6 6-6"/>
+                    </svg>
+                </summary>
+
+                <div class="submenu">
+
+                    <a href="bookedhalls.html" class="submenu-item">
+                        <span class="submenu-dot"></span>
+                        Booked Halls
+                    </a>
+
+                    <a href="availablehalls.html" class="submenu-item">
+                        <span class="submenu-dot"></span>
+                        Available Halls
+                    </a>
+
+                </div>
+
+            </details>
+
+            <!-- SETTINGS -->
+            <a href="#" class="nav-item">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/>
+                    <path d="m19.4 15 .1.1a1.8 1.8 0 0 1-2.5 2.5l-.1-.1a1.8 1.8 0 0 0-3 .9v.2a1.8 1.8 0 0 1-3.6 0v-.2a1.8 1.8 0 0 0-3-.9l-.1.1a1.8 1.8 0 0 1-2.5-2.5l.1-.1a1.8 1.8 0 0 0-.9-3h-.2a1.8 1.8 0 0 1 0-3.6h.2a1.8 1.8 0 0 0 .9-3l-.1-.1a1.8 1.8 0 0 1 2.5-2.5l.1.1a1.8 1.8 0 0 0 3-.9v-.2a1.8 1.8 0 0 1 3.6 0v.2a1.8 1.8 0 0 0 3 .9l-.1-.1a1.8 1.8 0 0 1 2.5 2.5l-.1.1a1.8 1.8 0 0 0 .9 3h.2a1.8 1.8 0 0 1 0 3.6h-.2a1.8 1.8 0 0 0-.9 3Z"/>
+                </svg>
+                <span>Settings</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="footer-line"></div>
+            <span>ExamSync © 2026</span>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+
+            <div class="page-heading">
+                <h2>Admin Portal</h2>
+            </div>
+
+            <div class="profile">
+                <div class="profile-icon">A</div>
+
+                <div class="profile-info">
+                    <strong>Admin</strong>
+                    <span>Administrator</span>
+                </div>
+
+                <span class="profile-arrow">⌄</span>
+            </div>
+
+        </header>
+
+        <!-- EXAM PERIODS PAGE -->
+        <section class="exam-periods-page">
+
+            <!-- PAGE BANNER -->
+            <div class="exam-periods-banner">
+
+                <div class="exam-periods-banner-icon">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="3" y="4" width="18" height="17" rx="2"/>
+                        <path d="M16 2v4M8 2v4M3 10h18"/>
+                        <path d="M8 14h.01M12 14h.01M16 14h.01"/>
+                    </svg>
+                </div>
+
+                <div class="exam-periods-banner-text">
+                    <h1>Set Exam Periods</h1>
+                    <p>
+                        Define the date ranges for First Exam, Second Exam,
+                        Midterm, and Final for a selected academic semester.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- SEMESTER SELECTION -->
+            <div class="semester-section">
+
+                <label for="semester">
+                    Academic Semester
+                </label>
+
+                <select id="semester">
+                    <option value="" selected>Select Academic Semester</option>
+
+                    <option value="2024/2025 - First Semester">
+                        2024/2025 - First Semester
+                    </option>
+
+                    <option value="2024/2025 - Second Semester">
+                        2024/2025 - Second Semester
+                    </option>
+
+                    <option value="2025/2026 - First Semester">
+                        2025/2026 - First Semester
+                    </option>
+
+                    <option value="2025/2026 - Second Semester">
+                        2025/2026 - Second Semester
+                    </option>
+                </select>
+
+            </div>
+
+            <!-- EXAM PERIODS FORM -->
+            <form id="examPeriodsForm">
+
+                <div class="exam-periods-card">
+
+                    <!-- FIRST EXAM -->
+                    <div class="exam-period-row">
+
+                        <div class="exam-period-name">
+                            <svg viewBox="0 0 24 24">
+                                <rect x="3" y="4" width="18" height="17" rx="2"/>
+                                <path d="M16 2v4M8 2v4M3 10h18"/>
+                            </svg>
+                            <strong>First Exam</strong>
+                        </div>
+
+                        <div class="date-field">
+                            <label for="firstExamFrom">From</label>
+                            <input type="date"
+                                   id="firstExamFrom"
+                                   value="2025-03-02"
+                                   required>
+                        </div>
+
+                        <div class="date-field">
+                            <label for="firstExamTo">To</label>
+                            <input type="date"
+                                   id="firstExamTo"
+                                   value="2025-03-06"
+                                   required>
+                        </div>
+
+                    </div>
+
+                    <!-- SECOND EXAM -->
+                    <div class="exam-period-row">
+
+                        <div class="exam-period-name">
+                            <svg viewBox="0 0 24 24">
+                                <rect x="3" y="4" width="18" height="17" rx="2"/>
+                                <path d="M16 2v4M8 2v4M3 10h18"/>
+                            </svg>
+                            <strong>Second Exam</strong>
+                        </div>
+
+                        <div class="date-field">
+                            <label for="secondExamFrom">From</label>
+                            <input type="date"
+                                   id="secondExamFrom"
+                                   value="2025-03-17"
+                                   required>
+                        </div>
+
+                        <div class="date-field">
+                            <label for="secondExamTo">To</label>
+                            <input type="date"
+                                   id="secondExamTo"
+                                   value="2025-03-20"
+                                   required>
+                        </div>
+
+                    </div>
+
+                    <!-- MIDTERM -->
+                    <div class="exam-period-row">
+
+                        <div class="exam-period-name">
+                            <svg viewBox="0 0 24 24">
+                                <rect x="3" y="4" width="18" height="17" rx="2"/>
+                                <path d="M16 2v4M8 2v4M3 10h18"/>
+                            </svg>
+                            <strong>Midterm</strong>
+                        </div>
+
+                        <div class="date-field">
+                            <label for="midtermFrom">From</label>
+                            <input type="date"
+                                   id="midtermFrom"
+                                   value="2025-04-07"
+                                   required>
+                        </div>
+
+                        <div class="date-field">
+                            <label for="midtermTo">To</label>
+                            <input type="date"
+                                   id="midtermTo"
+                                   value="2025-04-11"
+                                   required>
+                        </div>
+
+                    </div>
+
+                    <!-- FINAL -->
+                    <div class="exam-period-row">
+
+                        <div class="exam-period-name">
+                            <svg viewBox="0 0 24 24">
+                                <rect x="3" y="4" width="18" height="17" rx="2"/>
+                                <path d="M16 2v4M8 2v4M3 10h18"/>
+                            </svg>
+                            <strong>Final</strong>
+                        </div>
+
+                        <div class="date-field">
+                            <label for="finalFrom">From</label>
+                            <input type="date"
+                                   id="finalFrom"
+                                   value="2025-05-25"
+                                   required>
+                        </div>
+
+                        <div class="date-field">
+                            <label for="finalTo">To</label>
+                            <input type="date"
+                                   id="finalTo"
+                                   value="2025-06-05"
+                                   required>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- FORM BUTTONS -->
+                <div class="exam-periods-buttons">
+
+                    <button type="submit" class="save-periods-btn">
+                        <svg viewBox="0 0 24 24">
+                            <path d="m5 12 5 5L20 7"/>
+                        </svg>
+                        Save Periods
+                    </button>
+
+                    <button type="reset" class="reset-periods-btn">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M3 12a9 9 0 1 0 3-6.7"/>
+                            <path d="M3 4v5h5"/>
+                        </svg>
+                        Reset
+                    </button>
+
+                </div>
+
+            </form>
+
+            <p class="save-message" id="saveMessage" role="status"></p>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- JAVASCRIPT -->
+<script>
+
+    const examPeriodsForm = document.getElementById("examPeriodsForm");
+    const saveMessage = document.getElementById("saveMessage");
+
+    const periodFields = [
+        {
+            name: "First Exam",
+            from: "firstExamFrom",
+            to: "firstExamTo"
+        },
+        {
+            name: "Second Exam",
+            from: "secondExamFrom",
+            to: "secondExamTo"
+        },
+        {
+            name: "Midterm",
+            from: "midtermFrom",
+            to: "midtermTo"
+        },
+        {
+            name: "Final",
+            from: "finalFrom",
+            to: "finalTo"
+        }
+    ];
+
+    examPeriodsForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        saveMessage.textContent = "";
+        saveMessage.className = "save-message";
+
+        for (const period of periodFields) {
+
+            const fromDate = document.getElementById(period.from).value;
+            const toDate = document.getElementById(period.to).value;
+
+            if (fromDate > toDate) {
+                alert(
+                    period.name +
+                    ": The end date must be after or equal to the start date."
+                );
+                return;
+            }
+
+        }
+
+        const dates = periodFields.map(period => ({
+            name: period.name,
+            from: document.getElementById(period.from).value,
+            to: document.getElementById(period.to).value
+        }));
+
+        const sortedDates = [...dates].sort((a, b) =>
+            a.from.localeCompare(b.from)
+        );
+
+        for (let i = 1; i < sortedDates.length; i++) {
+
+            if (sortedDates[i].from <= sortedDates[i - 1].to) {
+                alert(
+                    sortedDates[i - 1].name +
+                    " overlaps with " +
+                    sortedDates[i].name +
+                    ". Please check the dates."
+                );
+                return;
+            }
+
+        }
+
+        saveMessage.textContent = "Exam periods saved successfully!";
+        saveMessage.classList.add("success");
+
+    });
+
+    examPeriodsForm.addEventListener("reset", function() {
+
+        saveMessage.textContent = "";
+        saveMessage.className = "save-message";
+
+    });
+
+</script>
+
+</body>
+</html>

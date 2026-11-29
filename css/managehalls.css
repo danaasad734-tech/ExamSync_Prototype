@@ -1,0 +1,407 @@
+/* =========================================
+   EXAMSYNC - MANAGE HALLS & BUILDINGS
+========================================= */
+
+/* PAGE LAYOUT */
+
+.manage-page {
+    padding: 0 13px 22px;
+}
+
+/* PAGE BANNER */
+
+.manage-banner {
+    min-height: 105px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    background: linear-gradient(110deg, #e6f0ff, #d6eaff);
+    margin-bottom: 12px;
+    border-radius: 0 0 10px 10px;
+}
+
+.manage-banner-icon {
+    width: 38px;
+    height: 38px;
+    color: #174d7e;
+    flex-shrink: 0;
+}
+
+.manage-banner-icon svg {
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.manage-banner h1 {
+    font-size: 23px;
+    color: #142b4b;
+    margin-bottom: 6px;
+}
+
+.manage-banner p {
+    font-size: 12px;
+    color: #435b78;
+    line-height: 1.5;
+}
+
+/* TABS */
+
+.manage-tabs {
+    display: flex;
+    gap: 7px;
+    margin-bottom: 12px;
+}
+
+.manage-tab {
+    min-width: 105px;
+    padding: 9px 18px;
+    border: 1px solid #cbd8e7;
+    border-radius: 7px;
+    background: #f1f6fc;
+    color: #263b55;
+    font-weight: bold;
+    font-size: 12px;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.manage-tab:hover {
+    background: #e4edf8;
+}
+
+.manage-tab.active {
+    background: #ffca50;
+    border-color: #ffca50;
+    color: #14213d;
+}
+
+/* MAIN CONTENT GRID */
+
+.manage-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 245px;
+    gap: 13px;
+    align-items: start;
+}
+
+.manage-card {
+    background: #fff;
+    border: 1px solid #e4ebf3;
+    border-radius: 12px;
+    padding: 13px;
+    box-shadow: 0 3px 10px rgba(25,55,90,.06);
+    min-width: 0;
+}
+
+/* TABLE HEADER */
+
+.table-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 13px;
+}
+
+.table-top h3 {
+    font-size: 14px;
+    color: #14213d;
+    white-space: nowrap;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    border: 1px solid #dce5ef;
+    border-radius: 7px;
+    padding: 8px 10px;
+    width: 175px;
+    background: #fff;
+}
+
+.search-box svg {
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: #65758a;
+    stroke-width: 2;
+    flex-shrink: 0;
+}
+
+.search-box input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    outline: none;
+    font-size: 10px;
+    color: #263b55;
+}
+
+/* TABLE */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.manage-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.manage-table th {
+    background: #edf4fc;
+    color: #263b55;
+    font-size: 11px;
+    padding: 11px 9px;
+    white-space: nowrap;
+}
+
+.manage-table td {
+    padding: 11px 9px;
+    border-bottom: 1px solid #edf1f6;
+    color: #26364b;
+    font-size: 11px;
+}
+
+.manage-table tbody tr:hover {
+    background: #f7faff;
+}
+
+.empty-message {
+    text-align: center;
+    padding: 22px !important;
+    color: #8391a4 !important;
+}
+
+/* ACTION BUTTONS */
+
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.action-btn {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    padding: 2px;
+}
+
+.action-btn svg {
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.edit-btn {
+    color: #174d7e;
+}
+
+.delete-btn {
+    color: #c43c3c;
+}
+
+.edit-btn:hover {
+    color: #287bbd;
+}
+
+.delete-btn:hover {
+    color: #e02020;
+}
+
+/* PAGINATION */
+
+.table-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-top: 13px;
+}
+
+.showing-text {
+    font-size: 9px;
+    color: #66768b;
+}
+
+.pagination {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.page-btn {
+    width: 23px;
+    height: 23px;
+    border: 1px solid #e1e8f0;
+    background: #fff;
+    border-radius: 5px;
+    font-size: 10px;
+    color: #33445b;
+    cursor: pointer;
+}
+
+.page-btn.active {
+    background: #ffca50;
+    border-color: #ffca50;
+    font-weight: bold;
+}
+
+.page-btn:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+/* FORM HEADER */
+
+.form-heading {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding-bottom: 13px;
+    margin-bottom: 13px;
+    border-bottom: 1px solid #edf1f6;
+}
+
+.form-heading svg {
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: #174d7e;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.form-heading h3 {
+    font-size: 14px;
+    color: #14213d;
+}
+
+/* FORM FIELDS */
+
+.form-group {
+    margin-bottom: 13px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 10px;
+    font-weight: bold;
+    color: #263b55;
+    margin-bottom: 6px;
+}
+
+.required {
+    color: #d23d3d;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    height: 36px;
+    border: 1px solid #d5dfeb;
+    border-radius: 6px;
+    padding: 0 10px;
+    outline: none;
+    background: #fff;
+    color: #34445a;
+    font-size: 11px;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #3978ad;
+    box-shadow: 0 0 0 2px rgba(57,120,173,.1);
+}
+
+/* FORM BUTTONS */
+
+.form-buttons {
+    display: flex;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.save-btn,
+.cancel-btn {
+    flex: 1;
+    height: 34px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.save-btn {
+    border: 1px solid #ffca50;
+    background: #ffca50;
+    color: #14213d;
+}
+
+.cancel-btn {
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #263b55;
+}
+
+.save-btn:hover {
+    background: #f4b92f;
+}
+
+.cancel-btn:hover {
+    background: #f1f5f9;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+
+    .manage-content {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .manage-banner {
+        padding: 17px;
+    }
+
+    .manage-banner h1 {
+        font-size: 19px;
+    }
+
+    .table-top {
+        flex-wrap: wrap;
+    }
+
+    .search-box {
+        width: 100%;
+    }
+
+    .table-footer {
+        flex-wrap: wrap;
+    }
+
+    .manage-card {
+        padding: 10px;
+    }
+
+}

@@ -1,0 +1,408 @@
+/* =========================================
+   EXAMSYNC - TIME SLOTS
+========================================= */
+
+/* PAGE */
+
+.timeslots-page {
+    padding: 0 13px 22px;
+}
+
+/* PAGE BANNER */
+
+.timeslots-banner {
+    min-height: 105px;
+    padding: 20px 23px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    background: linear-gradient(110deg, #e6f0ff, #d6eaff);
+    margin-bottom: 12px;
+}
+
+.timeslots-banner-icon {
+    width: 38px;
+    height: 38px;
+    color: #174d7e;
+    flex-shrink: 0;
+}
+
+.timeslots-banner-icon svg {
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.timeslots-banner-text h1 {
+    font-size: 23px;
+    color: #142b4b;
+    margin-bottom: 6px;
+}
+
+.timeslots-banner-text p {
+    font-size: 12px;
+    color: #435b78;
+    line-height: 1.5;
+}
+
+/* ADD TIME SLOT BUTTON */
+
+.timeslots-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 9px;
+}
+
+.add-timeslot-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px 15px;
+    border: 1px solid #ffca50;
+    border-radius: 7px;
+    background: #ffca50;
+    color: #14213d;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.add-timeslot-btn svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+.add-timeslot-btn:hover {
+    background: #f4b92f;
+    border-color: #f4b92f;
+}
+
+/* TABLE CARD */
+
+.timeslots-card {
+    background: #fff;
+    border: 1px solid #e3eaf2;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(25,55,90,.06);
+}
+
+.timeslots-card-header {
+    padding: 12px 15px;
+    background: #f5f9fd;
+    border-bottom: 1px solid #e8eef5;
+}
+
+.timeslots-card-header h3 {
+    font-size: 14px;
+    color: #14213d;
+}
+
+/* TABLE */
+
+.timeslots-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.timeslots-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.timeslots-table th {
+    background: #e9f2fa;
+    color: #263b55;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 11px 13px;
+    white-space: nowrap;
+}
+
+.timeslots-table td {
+    padding: 10px 13px;
+    border-bottom: 1px solid #edf1f6;
+    color: #26364b;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.timeslots-table tbody tr {
+    transition: background .2s ease;
+}
+
+.timeslots-table tbody tr:hover {
+    background: #f7faff;
+}
+
+.timeslots-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* STATUS BADGES */
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 65px;
+    padding: 5px 11px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.status-badge.active {
+    background: #d9f5e9;
+    color: #176c4b;
+}
+
+.status-badge.inactive {
+    background: #edf0f4;
+    color: #536174;
+}
+
+/* ROW ACTIONS */
+
+.timeslot-row-actions {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.timeslot-edit-btn,
+.timeslot-delete-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    padding: 2px;
+}
+
+.timeslot-edit-btn {
+    color: #174d7e;
+}
+
+.timeslot-delete-btn {
+    color: #c43c3c;
+}
+
+.timeslot-edit-btn svg,
+.timeslot-delete-btn svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.timeslot-edit-btn:hover {
+    color: #287bbd;
+}
+
+.timeslot-delete-btn:hover {
+    color: #e02020;
+}
+
+/* ADD / EDIT MODAL */
+
+.timeslot-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(12, 30, 55, .48);
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+}
+
+.timeslot-modal.show {
+    display: flex;
+}
+
+.timeslot-modal-content {
+    width: 100%;
+    max-width: 390px;
+    background: #fff;
+    border-radius: 13px;
+    padding: 20px;
+    box-shadow: 0 10px 35px rgba(0,0,0,.18);
+    animation: modal-appear .2s ease;
+}
+
+@keyframes modal-appear {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MODAL HEADER */
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 13px;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #edf1f6;
+}
+
+.modal-header h3 {
+    font-size: 16px;
+    color: #14213d;
+}
+
+.modal-close {
+    width: 28px;
+    height: 28px;
+    border: none;
+    border-radius: 6px;
+    background: #f1f5f9;
+    color: #536174;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.modal-close:hover {
+    background: #e5ebf2;
+}
+
+/* MODAL FORM */
+
+.modal-form-group {
+    margin-bottom: 15px;
+}
+
+.modal-form-group label {
+    display: block;
+    font-size: 11px;
+    font-weight: bold;
+    color: #263b55;
+    margin-bottom: 7px;
+}
+
+.modal-form-group input,
+.modal-form-group select {
+    width: 100%;
+    height: 38px;
+    padding: 0 10px;
+    border: 1px solid #d5dfeb;
+    border-radius: 7px;
+    outline: none;
+    background: #fff;
+    color: #34445a;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px;
+}
+
+.modal-form-group input:focus,
+.modal-form-group select:focus {
+    border-color: #3978ad;
+    box-shadow: 0 0 0 2px rgba(57,120,173,.1);
+}
+
+/* MODAL BUTTONS */
+
+.modal-buttons {
+    display: flex;
+    gap: 9px;
+    margin-top: 20px;
+}
+
+.modal-save-btn,
+.modal-cancel-btn {
+    flex: 1;
+    height: 37px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.modal-save-btn {
+    background: #ffca50;
+    border: 1px solid #ffca50;
+    color: #14213d;
+}
+
+.modal-save-btn:hover {
+    background: #f4b92f;
+}
+
+.modal-cancel-btn {
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    color: #263b55;
+}
+
+.modal-cancel-btn:hover {
+    background: #f1f5f9;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+
+    .timeslots-banner {
+        padding: 17px;
+        gap: 12px;
+    }
+
+    .timeslots-banner-text h1 {
+        font-size: 19px;
+    }
+
+    .timeslots-banner-text p {
+        font-size: 11px;
+    }
+
+    .timeslots-table th,
+    .timeslots-table td {
+        padding: 10px 9px;
+    }
+
+    .timeslots-card-header {
+        padding: 11px;
+    }
+
+}
+
+@media (max-width: 450px) {
+
+    .timeslots-banner-icon {
+        width: 30px;
+        height: 30px;
+    }
+
+    .add-timeslot-btn {
+        width: 100%;
+    }
+
+    .timeslots-actions {
+        justify-content: stretch;
+    }
+
+}

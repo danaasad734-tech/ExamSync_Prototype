@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExamSync - Available Halls Report</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/availablehalls.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-symbol">
+                <svg viewBox="0 0 40 40">
+                    <path d="M3 13L20 5L37 13L20 21L3 13Z"/>
+                    <path d="M10 17V25C15 30 25 30 30 25V17"/>
+                    <path d="M36 14V25"/>
+                </svg>
+            </div>
+
+            <div class="brand-text">
+                <h2>ExamSync</h2>
+                <span>ADMIN PORTAL</span>
+            </div>
+        </div>
+
+        <div class="university-brand">
+            <img src="../image/hu-logo.jpg"
+                 alt="The Hashemite University Logo"
+                 class="university-logo">
+
+            <div class="university-name">
+                The Hashemite<br>
+                University
+            </div>
+        </div>
+
+        <nav class="nav-menu">
+
+            <!-- DASHBOARD -->
+            <a href="Admin-dashboard.html" class="nav-item">
+                <svg viewBox="0 0 24 24">
+                    <rect x="3" y="3" width="8" height="8" rx="1"/>
+                    <rect x="13" y="3" width="8" height="5" rx="1"/>
+                    <rect x="13" y="10" width="8" height="11" rx="1"/>
+                    <rect x="3" y="13" width="8" height="8" rx="1"/>
+                </svg>
+                <span>Dashboard</span>
+            </a>
+
+            <!-- HALLS -->
+            <a href="managehalls.html" class="nav-item">
+                <svg viewBox="0 0 24 24">
+                    <path d="M3 21h18M5 21V7l7-4 7 4v14"/>
+                    <path d="M9 21v-6h6v6M9 9h.01M15 9h.01"/>
+                </svg>
+                <span>Halls &amp; Buildings</span>
+            </a>
+
+            <!-- TIME SLOTS -->
+            <a href="timeslots.html" class="nav-item">
+                <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M12 7v5l3 2"/>
+                </svg>
+                <span>Time Slots</span>
+            </a>
+
+            <!-- EXAM PERIODS -->
+            <a href="examperiods.html" class="nav-item">
+                <svg viewBox="0 0 24 24">
+                    <rect x="3" y="4" width="18" height="17" rx="2"/>
+                    <path d="M16 2v4M8 2v4M3 10h18"/>
+                </svg>
+                <span>Exam Periods</span>
+            </a>
+
+            <!-- REPORTS -->
+            <details class="nav-dropdown" open>
+
+                <summary class="nav-item dropdown-trigger">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M4 19V5M10 19V9M16 19V3M22 19V12"/>
+                    </svg>
+
+                    <span>Reports</span>
+
+                    <svg class="dropdown-arrow" viewBox="0 0 24 24">
+                        <path d="M6 9l6 6 6-6"/>
+                    </svg>
+                </summary>
+
+                <div class="submenu">
+
+                    <a href="bookedhalls.html" class="submenu-item">
+                        <span class="submenu-dot"></span>
+                        Booked Halls
+                    </a>
+
+                    <a href="availablehalls.html"
+                       class="submenu-item active-submenu">
+                        <span class="submenu-dot"></span>
+                        Available Halls
+                    </a>
+
+                </div>
+
+            </details>
+
+            <!-- SETTINGS -->
+            <a href="#" class="nav-item">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/>
+                    <path d="m19.4 15 .1.1a1.8 1.8 0 0 1-2.5 2.5l-.1-.1a1.8 1.8 0 0 0-3 .9v.2a1.8 1.8 0 0 1-3.6 0v-.2a1.8 1.8 0 0 0-3-.9l-.1.1a1.8 1.8 0 0 1-2.5-2.5l.1-.1a1.8 1.8 0 0 0-.9-3h-.2a1.8 1.8 0 0 1 0-3.6h.2a1.8 1.8 0 0 0 .9-3l-.1-.1a1.8 1.8 0 0 1 2.5-2.5l.1.1a1.8 1.8 0 0 0 3-.9v-.2a1.8 1.8 0 0 1 3.6 0v.2a1.8 1.8 0 0 0 3 .9l-.1-.1a1.8 1.8 0 0 1 2.5 2.5l-.1.1a1.8 1.8 0 0 0 .9 3h.2a1.8 1.8 0 0 1 0 3.6h-.2a1.8 1.8 0 0 0-.9 3Z"/>
+                </svg>
+                <span>Settings</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="footer-line"></div>
+            <span>ExamSync © 2026</span>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+
+            <div class="page-heading">
+                <h2>Admin Portal</h2>
+            </div>
+
+            <div class="profile">
+                <div class="profile-icon">A</div>
+
+                <div class="profile-info">
+                    <strong>Admin</strong>
+                    <span>Administrator</span>
+                </div>
+
+                <span class="profile-arrow">⌄</span>
+            </div>
+
+        </header>
+
+        <!-- AVAILABLE HALLS PAGE -->
+        <section class="available-halls-page">
+
+            <!-- PAGE BANNER -->
+            <div class="available-banner">
+
+                <div class="available-banner-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M3 21h18"/>
+                        <path d="M5 21V8l7-5 7 5v13"/>
+                        <path d="M9 21v-5h6v5"/>
+                        <path d="M8 10h.01M16 10h.01"/>
+                    </svg>
+                </div>
+
+                <div class="available-banner-text">
+                    <h1>Available Halls Report</h1>
+                    <p>
+                        View available halls for a specific date and time
+                        with capacity and building filters.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- FILTERS -->
+            <div class="available-filters">
+
+                <div class="available-filter-group">
+                    <label for="availableDate">
+                        Date <span class="required">*</span>
+                    </label>
+
+                    <input type="date"
+                           id="availableDate"
+                           value="2025-04-10">
+                </div>
+
+                <div class="available-filter-group">
+                    <label for="availableTime">
+                        Time Slot <span class="required">*</span>
+                    </label>
+
+                    <select id="availableTime">
+                        <option value="01:00 PM – 03:00 PM">
+                            01:00 PM – 03:00 PM
+                        </option>
+                        <option value="08:00 AM – 10:00 AM">
+                            08:00 AM – 10:00 AM
+                        </option>
+                        <option value="10:30 AM – 12:30 PM">
+                            10:30 AM – 12:30 PM
+                        </option>
+                        <option value="03:30 PM – 05:30 PM">
+                            03:30 PM – 05:30 PM
+                        </option>
+                        <option value="06:00 PM – 08:00 PM">
+                            06:00 PM – 08:00 PM
+                        </option>
+                    </select>
+                </div>
+
+                <div class="available-filter-group capacity-filter">
+                    <label for="minimumCapacity">Min. Capacity</label>
+
+                    <select id="minimumCapacity">
+                        <option value="100">≥ 100</option>
+                        <option value="50">≥ 50</option>
+                        <option value="120">≥ 120</option>
+                        <option value="150">≥ 150</option>
+                        <option value="200">≥ 200</option>
+                    </select>
+                </div>
+
+                <div class="available-filter-group">
+                    <label for="availableBuilding">Building</label>
+
+                    <select id="availableBuilding">
+                        <option value="">All Buildings</option>
+                        <option value="Building A">Building A</option>
+                        <option value="Building B">Building B</option>
+                        <option value="Building C">Building C</option>
+                        <option value="Building D">Building D</option>
+                    </select>
+                </div>
+
+                <button type="button"
+                        class="available-search-btn"
+                        id="searchAvailableBtn">
+
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="11" cy="11" r="7"/>
+                        <path d="m16 16 5 5"/>
+                    </svg>
+
+                    Generate Report
+                </button>
+
+            </div>
+
+            <!-- AVAILABLE HALLS RESULTS -->
+            <div class="available-results">
+
+                <div class="available-results-header">
+
+                    <div class="available-results-title">
+                        <svg viewBox="0 0 24 24">
+                            <rect x="3" y="4" width="18" height="17" rx="2"/>
+                            <path d="M16 2v4M8 2v4M3 10h18"/>
+                        </svg>
+
+                        <h3 id="availableHeading">
+                            Available Halls – Apr 10, 2025
+                            (01:00 PM – 03:00 PM)
+                        </h3>
+                    </div>
+
+                    <div class="available-total">
+                        Total: <strong id="availableTotal">6</strong>
+                    </div>
+
+                </div>
+
+                <!-- HALL CARDS -->
+                <div class="available-hall-grid" id="availableHallGrid">
+
+                    <!-- HALL A102 -->
+                    <div class="available-hall-card"
+                         data-building="Building A"
+                         data-capacity="120">
+
+                        <div class="hall-card-top">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M3 21h18M5 21V7l7-4 7 4v14"/>
+                                <path d="M9 21v-6h6v6"/>
+                            </svg>
+
+                            <div>
+                                <h3>A102</h3>
+                                <span>Building A</span>
+                            </div>
+                        </div>
+
+                        <div class="hall-capacity">
+                            <svg viewBox="0 0 24 24">
+                                <circle cx="9" cy="8" r="3"/>
+                                <path d="M3 20v-2a6 6 0 0 1 12 0v2"/>
+                                <path d="M16 5a3 3 0 0 1 0 6M19 14a5 5 0 0 1 2 4v2"/>
+                            </svg>
+                            <span>Capacity: 120</span>
+                        </div>
+
+                    </div>
+
+                    <!-- HALL A104 -->
+                    <div class="available-hall-card"
+                         data-building="Building A"
+                         data-capacity="100">
+
+                        <div class="hall-card-top">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M3 21h18M5 21V7l7-4 7 4v14"/>
+                                <path d="M9 21v-6h6v6"/>
+                            </svg>
+
+                            <div>
+                                <h3>A104</h3>
+                                <span>Building A</span>
+                            </div>
+                        </div>
+
+                        <div class="hall-capacity">
+                            <svg viewBox="0 0 24 24">
+                                <circle cx="9" cy="8" r="3"/>
+                                <path d="M3 20v-2a6 6 0 0 1 12 0v2"/>
+                                <path d="M16 5a3 3 0 0 1 0 6M19 14a5 5 0 0 1 2 4v2"/>
+                            </svg>
+                            <span>Capacity: 100</span>
+                        </div>
+
+                    </div>
+
+                    <!-- HALL B203 -->
+                    <div class="available-hall-card"
+                         data-building="Building B"
+                         data-capacity="150">
+
+                        <div class="hall-card-top">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M3 21h18M5 21V7l7-4 7 4v14"/>
+                                <path d="M9 21v-6h6v6"/>
+                            </svg>
+
+                            <div>
+                                <h3>B203</h3>
+                                <span>Building B</span>
+                            </div>
+                        </div>
+
+                        <div class="hall-capacity">
+                            <svg viewBox="0 0 24 24">
+                                <circle cx="9" cy="8" r="3"/>
+                                <path d="M3 20v-2a6 6 0 0 1 12 0v2"/>
+                                <path d="M16 5a3 3 0 0 1 0 6M19 14a5 5 0 0 1 2 4v2"/>
+                            </svg>
+                            <span>Capacity: 150</span>
+                        </div>
+
+                    </div>
+
+                    <!-- HALL C101 -->
+                    <div class="available-hall-card"
+                         data-building="Building C"
+                         data-capacity="100">
+
+                        <div class="hall-card-top">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M3 21h18M5 21V7l7-4 7 4v14"/>
+                                <path d="M9 21v-6h6v6"/>
+                            </svg>
+
+                            <div>
+                                <h3>C101</h3>
+                                <span>Building C</span>
+                            </div>
+                        </div>
+
+                        <div class="hall-capacity">
+                            <svg viewBox="0 0 24 24">
+                                <circle cx="9" cy="8" r="3"/>
+                                <path d="M3 20v-2a6 6 0 0 1 12 0v2"/>
+                                <path d="M16 5a3 3 0 0 1 0 6M19 14a5 5 0 0 1 2 4v2"/>
+                            </svg>
+                            <span>Capacity: 100</span>
+                        </div>
+
+                    </div>
+
+                    <!-- HALL C102 -->
+                    <div class="available-hall-card"
+                         data-building="Building C"
+                         data-capacity="120">
+
+                        <div class="hall-card-top">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M3 21h18M5 21V7l7-4 7 4v14"/>
+                                <path d="M9 21v-6h6v6"/>
+                            </svg>
+
+                            <div>
+                                <h3>C102</h3>
+                                <span>Building C</span>
+                            </div>
+                        </div>
+
+                        <div class="hall-capacity">
+                            <svg viewBox="0 0 24 24">
+                                <circle cx="9" cy="8" r="3"/>
+                                <path d="M3 20v-2a6 6 0 0 1 12 0v2"/>
+                                <path d="M16 5a3 3 0 0 1 0 6M19 14a5 5 0 0 1 2 4v2"/>
+                            </svg>
+                            <span>Capacity: 120</span>
+                        </div>
+
+                    </div>
+
+                    <!-- HALL D201 -->
+                    <div class="available-hall-card"
+                         data-building="Building D"
+                         data-capacity="200">
+
+                        <div class="hall-card-top">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M3 21h18M5 21V7l7-4 7 4v14"/>
+                                <path d="M9 21v-6h6v6"/>
+                            </svg>
+
+                            <div>
+                                <h3>D201</h3>
+                                <span>Building D</span>
+                            </div>
+                        </div>
+
+                        <div class="hall-capacity">
+                            <svg viewBox="0 0 24 24">
+                                <circle cx="9" cy="8" r="3"/>
+                                <path d="M3 20v-2a6 6 0 0 1 12 0v2"/>
+                                <path d="M16 5a3 3 0 0 1 0 6M19 14a5 5 0 0 1 2 4v2"/>
+                            </svg>
+                            <span>Capacity: 200</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <p class="available-no-results" id="availableNoResults">
+                    No available halls match your selected filters.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- JAVASCRIPT -->
+<script>
+
+    const searchButton = document.getElementById("searchAvailableBtn");
+
+    const availableDate = document.getElementById("availableDate");
+    const availableTime = document.getElementById("availableTime");
+    const minimumCapacity = document.getElementById("minimumCapacity");
+    const availableBuilding = document.getElementById("availableBuilding");
+
+    const hallCards = document.querySelectorAll(".available-hall-card");
+    const availableTotal = document.getElementById("availableTotal");
+    const availableHeading = document.getElementById("availableHeading");
+    const availableNoResults = document.getElementById("availableNoResults");
+
+    function formatAvailableDate(dateValue) {
+
+        if (!dateValue) {
+            return "All Dates";
+        }
+
+        const date = new Date(dateValue + "T00:00:00");
+
+        return date.toLocaleDateString("en-US", {
+            month: "short",
+            day: "2-digit",
+            year: "numeric"
+        });
+
+    }
+
+    function searchAvailableHalls() {
+
+        const selectedCapacity = Number(minimumCapacity.value) || 0;
+        const selectedBuilding = availableBuilding.value;
+
+        let visibleCount = 0;
+
+        hallCards.forEach(card => {
+
+            const hallCapacity = Number(card.dataset.capacity);
+            const hallBuilding = card.dataset.building;
+
+            const matchesCapacity = hallCapacity >= selectedCapacity;
+
+            const matchesBuilding =
+                !selectedBuilding || hallBuilding === selectedBuilding;
+
+            const isAvailable = matchesCapacity && matchesBuilding;
+
+            card.style.display = isAvailable ? "flex" : "none";
+
+            if (isAvailable) {
+                visibleCount++;
+            }
+
+        });
+
+        availableTotal.textContent = visibleCount;
+
+        availableHeading.textContent =
+            "Available Halls – " +
+            formatAvailableDate(availableDate.value) +
+            " (" + (availableTime.value || "All Time Slots") + ")";
+
+        availableNoResults.style.display =
+            visibleCount === 0 ? "block" : "none";
+
+    }
+
+    searchButton.addEventListener("click", searchAvailableHalls);
+
+    searchAvailableHalls();
+
+</script>
+
+</body>
+</html>

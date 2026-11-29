@@ -1,0 +1,359 @@
+/* =========================================
+   EXAMSYNC - AVAILABLE HALLS REPORT
+========================================= */
+
+/* PAGE */
+
+.available-halls-page {
+    padding: 0 13px 22px;
+}
+
+/* PAGE BANNER */
+
+.available-banner {
+    min-height: 105px;
+    padding: 18px 22px;
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    background: linear-gradient(110deg, #e6f0ff, #d6eaff);
+    margin-bottom: 12px;
+}
+
+.available-banner-icon {
+    width: 38px;
+    height: 38px;
+    color: #174d7e;
+    flex-shrink: 0;
+}
+
+.available-banner-icon svg {
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.available-banner-text h1 {
+    font-size: 23px;
+    color: #142b4b;
+    margin-bottom: 5px;
+}
+
+.available-banner-text p {
+    font-size: 12px;
+    color: #435b78;
+    line-height: 1.5;
+}
+
+/* FILTERS */
+
+.available-filters {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr .8fr 1fr auto;
+    align-items: end;
+    gap: 9px;
+    margin: 0 3px 17px;
+}
+
+.available-filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.available-filter-group label {
+    font-size: 10px;
+    font-weight: bold;
+    color: #263b55;
+}
+
+.required {
+    color: #d23d3d;
+}
+
+.available-filter-group input,
+.available-filter-group select {
+    width: 100%;
+    min-width: 0;
+    height: 36px;
+    padding: 0 8px;
+    border: 1px solid #cbd6e3;
+    border-radius: 6px;
+    background: #fff;
+    color: #263b55;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 10px;
+    outline: none;
+}
+
+.available-filter-group input:focus,
+.available-filter-group select:focus {
+    border-color: #3978ad;
+    box-shadow: 0 0 0 2px rgba(57,120,173,.1);
+}
+
+/* SEARCH BUTTON */
+
+.available-search-btn {
+    height: 36px;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: 1px solid #ffca50;
+    border-radius: 7px;
+    background: #ffca50;
+    color: #14213d;
+    font-size: 10px;
+    font-weight: bold;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.available-search-btn:hover {
+    background: #f4b92f;
+}
+
+.available-search-btn svg {
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+/* RESULTS CONTAINER */
+
+.available-results {
+    background: #fff;
+    border: 1px solid #e1e9f2;
+    border-radius: 11px;
+    padding: 0 10px 10px;
+    box-shadow: 0 3px 10px rgba(25,55,90,.06);
+}
+
+/* RESULTS HEADER */
+
+.available-results-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px 3px;
+}
+
+.available-results-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.available-results-title svg {
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: #174d7e;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+}
+
+.available-results-title h3 {
+    font-size: 12px;
+    color: #14213d;
+    line-height: 1.5;
+}
+
+.available-total {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: #dff5eb;
+    color: #263b55;
+    font-size: 10px;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.available-total strong {
+    color: #14213d;
+}
+
+/* HALL CARDS GRID */
+
+.available-hall-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+/* HALL CARD */
+
+.available-hall-card {
+    min-width: 0;
+    min-height: 125px;
+    padding: 12px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    background: #fff;
+    border: 1px solid #dce5ee;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(25,55,90,.04);
+    transition: background .2s ease, box-shadow .2s ease;
+}
+
+.available-hall-card:hover {
+    background: #f9fcff;
+    box-shadow: 0 4px 10px rgba(25,55,90,.08);
+}
+
+/* HALL CARD TOP */
+
+.hall-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    width: 100%;
+}
+
+.hall-card-top svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: #174d7e;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+}
+
+.hall-card-top div {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.hall-card-top h3 {
+    color: #14213d;
+    font-size: 14px;
+}
+
+.hall-card-top span {
+    color: #53677f;
+    font-size: 10px;
+}
+
+/* CAPACITY */
+
+.hall-capacity {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    color: #354b64;
+    font-size: 10px;
+}
+
+.hall-capacity svg {
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: #174d7e;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* NO RESULTS */
+
+.available-no-results {
+    display: none;
+    padding: 20px;
+    text-align: center;
+    color: #75849a;
+    font-size: 11px;
+}
+
+/* ACTIVE REPORT ITEM */
+
+.submenu-item.active-submenu {
+    background: #ffca50;
+    color: #14213d;
+    font-weight: bold;
+}
+
+.submenu-item.active-submenu .submenu-dot {
+    background: #14213d;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 950px) {
+
+    .available-filters {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .available-search-btn {
+        width: 100%;
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .available-banner {
+        padding: 16px;
+        gap: 12px;
+    }
+
+    .available-banner-icon {
+        width: 31px;
+        height: 31px;
+    }
+
+    .available-banner-text h1 {
+        font-size: 19px;
+    }
+
+    .available-banner-text p {
+        font-size: 11px;
+    }
+
+    .available-filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .available-hall-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 400px) {
+
+    .available-hall-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .available-results-header {
+        align-items: flex-start;
+    }
+
+}
