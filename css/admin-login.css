@@ -127,7 +127,7 @@ body {
 
     margin-top: 3px;
 
-    background: #164f86;
+    background: #f5ad25;
     color: #ffffff;
 
     border: none;
@@ -142,7 +142,7 @@ body {
 }
 
 .login-btn:hover {
-    background: #082b55;
+    background: #e49b16;
 }
 
 @media (max-width: 480px) {
