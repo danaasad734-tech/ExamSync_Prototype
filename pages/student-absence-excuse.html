@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ExamSync — Absence Excuse</title>
+    <link rel="stylesheet" href="../css/variables.css" />
+    <link rel="stylesheet" href="../css/layout.css" />
+    <link rel="stylesheet" href="../css/dashboard.css" />
+    <link rel="stylesheet" href="../css/student.css" />
+</head>
+
+<body>
+    <div class="app-shell">
+        <!-- Left Sidebar -->
+        <aside class="sidebar" aria-label="Student Navigation">
+            <div class="brand">
+                <img src="../assets/hu-logo.jpg" alt="The Hashemite University Logo" class="brand-logo" />
+                <span class="brand-name">ExamSync</span>
+            </div>
+
+            <nav class="nav-list">
+                <a href="student-dashboard.html" class="nav-item">
+                    <span>🏠</span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="student-schedule.html" class="nav-item">
+                    <span>📅</span>
+                    <span>Exam Schedule</span>
+                </a>
+                <a href="student-exam-proof.html" class="nav-item">
+                    <span>📄</span>
+                    <span>Exam Proof</span>
+                </a>
+                <a href="student-absence-excuse.html" class="nav-item active">
+                    <span>📝</span>
+                    <span>Absence Excuse</span>
+                </a>
+                <a href="student-office-hours.html" class="nav-item">
+                    <span>👥</span>
+                    <span>Office Hours</span>
+                </a>
+                <a href="student-notifications.html" class="nav-item">
+                    <span>🔔</span>
+                    <span>Notifications</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="student-login.html" class="nav-item">
+                    <span>🚪</span>
+                    <span>Log Out</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <div class="main-area">
+            <header class="topbar">
+                <span class="role-badge">Student Portal</span>
+                <div class="topbar-actions">
+                    <a href="student-notifications.html" class="icon-btn" aria-label="Notifications">
+                        🔔
+                        <span class="notif-dot"></span>
+                    </a>
+                    <a href="student-profile.html" class="icon-btn" aria-label="Student Profile">
+                        👤
+                    </a>
+                </div>
+            </header>
+
+            <main class="content">
+                <!-- Page Header -->
+                <section class="page-header">
+                    <div class="page-header-icon">📝</div>
+                    <div>
+                        <h1 class="page-title">Absence Excuse</h1>
+                        <p class="page-subtitle">Submit an excuse for a missed exam and track your request.</p>
+                    </div>
+                </section>
+
+                <!-- Excuse Form Card -->
+                <form class="excuse-form-card" id="excuseForm">
+                    <div class="excuse-row">
+                        <div class="proof-field">
+                            <label for="excuseExam">Select Exam <span class="required">*</span></label>
+                            <select id="excuseExam" class="proof-select" required>
+                                <option value="Computer Networks">Computer Networks — Thu, Jan 16, 2025 (2:00 PM – 4:00 PM)</option>
+                                <option value="Database Systems">Database Systems — Tue, Jan 14, 2025 (10:00 AM – 12:00 PM)</option>
+                                <option value="Software Engineering">Software Engineering — Sun, Jan 19, 2025 (11:00 AM – 12:30 PM)</option>
+                                <option value="Mobile App Development">Mobile App Development — Wed, Jan 29, 2025 (9:00 AM – 11:00 AM)</option>
+                            </select>
+                        </div>
+
+                        <div class="proof-field">
+                            <label for="excuseReason">Excuse Reason <span class="required">*</span></label>
+                            <select id="excuseReason" class="proof-select" required>
+                                <option value="Medical">Medical Excuse</option>
+                                <option value="Death in the Family">Death in the Family</option>
+                                <option value="Another Exam at the Same Time">Another Exam at the Same Time</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Show custom reason when Other is selected -->
+                    <div class="other-reason-preview" id="otherReasonPreview" style="display: none;">
+                        <span><strong>Other Reason:</strong> <span id="otherReasonText"></span></span>
+                        <button type="button" class="edit-reason-btn" id="editOtherBtn">Edit</button>
+                    </div>
+
+                    <!-- Attachment Upload Box -->
+                    <div class="proof-field">
+                        <label for="excuseFile">Attachment <span class="optional-label">(Optional)</span></label>
+                        <label for="excuseFile" class="upload-box">
+                            <span>📎</span>
+                            <span id="fileNameLabel">Choose file or drag &amp; drop (PDF, JPG, PNG, up to 10 MB)</span>
+                            <input type="file" id="excuseFile" accept=".pdf,.jpg,.jpeg,.png" hidden />
+                        </label>
+                    </div>
+
+                    <div class="excuse-actions">
+                        <button type="submit" class="excuse-submit-btn">Submit Request</button>
+                    </div>
+                </form>
+
+                <!-- My Requests Card -->
+                <section class="requests-card" aria-label="My Requests">
+                    <h2 class="requests-heading">📋 My Requests</h2>
+
+                    <div class="requests-list" id="requestsList">
+                        <article class="request-item">
+                            <div class="request-info">
+                                <span class="request-icon">📄</span>
+                                <div>
+                                    <div class="request-course">Database Systems</div>
+                                    <div class="request-date">Requested on Jan 10, 2025</div>
+                                </div>
+                            </div>
+                            <div class="request-right">
+                                <span class="req-status pending">🕒 Pending</span>
+                                <span class="card-chevron">&rsaquo;</span>
+                            </div>
+                        </article>
+
+                        <article class="request-item">
+                            <div class="request-info">
+                                <span class="request-icon">📄</span>
+                                <div>
+                                    <div class="request-course">Operating Systems</div>
+                                    <div class="request-date">Requested on Jan 7, 2025</div>
+                                </div>
+                            </div>
+                            <div class="request-right">
+                                <span class="req-status approved">✓ Approved</span>
+                                <span class="card-chevron">&rsaquo;</span>
+                            </div>
+                        </article>
+
+                        <article class="request-item">
+                            <div class="request-info">
+                                <span class="request-icon">📄</span>
+                                <div>
+                                    <div class="request-course">Data Structures</div>
+                                    <div class="request-date">Requested on Dec 28, 2024</div>
+                                </div>
+                            </div>
+                            <div class="request-right">
+                                <span class="req-status rejected">✕ Rejected</span>
+                                <span class="card-chevron">&rsaquo;</span>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modal dialog for Other reason -->
+    <div class="modal-overlay" id="otherModal" aria-hidden="true">
+        <div class="modal-box" role="dialog" aria-labelledby="modalTitle">
+            <h3 id="modalTitle" class="modal-title">Specify Excuse Reason</h3>
+            <p class="modal-desc">Please explain the reason for missing your exam:</p>
+            <textarea id="otherReasonInput" class="modal-textarea" rows="4" placeholder="Write your reason here..."></textarea>
+            <div class="modal-actions">
+                <button type="button" class="modal-btn cancel" id="cancelModalBtn">Cancel</button>
+                <button type="button" class="modal-btn save" id="saveModalBtn">Save Reason</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Handle modal dialog, file upload, and form submit -->
+    <script>
+        const reasonSelect = document.getElementById('excuseReason');
+        const otherModal = document.getElementById('otherModal');
+        const otherInput = document.getElementById('otherReasonInput');
+        const cancelModalBtn = document.getElementById('cancelModalBtn');
+        const saveModalBtn = document.getElementById('saveModalBtn');
+        const otherPreview = document.getElementById('otherReasonPreview');
+        const otherText = document.getElementById('otherReasonText');
+        const editOtherBtn = document.getElementById('editOtherBtn');
+        const fileInput = document.getElementById('excuseFile');
+        const fileNameLabel = document.getElementById('fileNameLabel');
+        const excuseForm = document.getElementById('excuseForm');
+        const requestsList = document.getElementById('requestsList');
+
+        let savedOtherReason = '';
+
+        function openModal() {
+            otherInput.value = savedOtherReason;
+            otherModal.classList.add('open');
+            otherModal.setAttribute('aria-hidden', 'false');
+            otherInput.focus();
+        }
+
+        function closeModal() {
+            otherModal.classList.remove('open');
+            otherModal.setAttribute('aria-hidden', 'true');
+        }
+
+        reasonSelect.addEventListener('change', () => {
+            if (reasonSelect.value === 'Other') {
+                openModal();
+            } else {
+                otherPreview.style.display = 'none';
+            }
+        });
+
+        editOtherBtn.addEventListener('click', openModal);
+
+        cancelModalBtn.addEventListener('click', () => {
+            closeModal();
+            if (!savedOtherReason) {
+                reasonSelect.value = 'Medical';
+                otherPreview.style.display = 'none';
+            }
+        });
+
+        saveModalBtn.addEventListener('click', () => {
+            const text = otherInput.value.trim();
+            if (!text) {
+                otherInput.focus();
+                return;
+            }
+            savedOtherReason = text;
+            otherText.textContent = savedOtherReason;
+            otherPreview.style.display = 'flex';
+            closeModal();
+        });
+
+        fileInput.addEventListener('change', () => {
+            if (fileInput.files.length > 0) {
+                fileNameLabel.textContent = fileInput.files[0].name;
+            } else {
+                fileNameLabel.textContent = 'Choose file or drag & drop (PDF, JPG, PNG, up to 10 MB)';
+            }
+        });
+
+        excuseForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const course = document.getElementById('excuseExam').value;
+            const today = new Date().toLocaleDateString('en-US', {
+                month: 'short',
+                day: 'numeric',
+                year: 'numeric'
+            });
+
+            const newItem = document.createElement('article');
+            newItem.className = 'request-item';
+            newItem.innerHTML = `
+                <div class="request-info">
+                    <span class="request-icon">📄</span>
+                    <div>
+                        <div class="request-course">${course}</div>
+                        <div class="request-date">Requested on ${today}</div>
+                    </div>
+                </div>
+                <div class="request-right">
+                    <span class="req-status pending">🕒 Pending</span>
+                    <span class="card-chevron">&rsaquo;</span>
+                </div>
+            `;
+            requestsList.prepend(newItem);
+            excuseForm.reset();
+            savedOtherReason = '';
+            otherPreview.style.display = 'none';
+            fileNameLabel.textContent = 'Choose file or drag & drop (PDF, JPG, PNG, up to 10 MB)';
+        });
+    </script>
+</body>
+
+</html>

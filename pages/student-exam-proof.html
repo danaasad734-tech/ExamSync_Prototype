@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ExamSync — Exam Proof Request</title>
+    <link rel="stylesheet" href="../css/variables.css" />
+    <link rel="stylesheet" href="../css/layout.css" />
+    <link rel="stylesheet" href="../css/dashboard.css" />
+    <link rel="stylesheet" href="../css/student.css" />
+</head>
+
+<body>
+    <div class="app-shell">
+        <!-- Left Sidebar -->
+        <aside class="sidebar" aria-label="Student Navigation">
+            <div class="brand">
+                <img src="../assets/hu-logo.jpg" alt="The Hashemite University Logo" class="brand-logo" />
+                <span class="brand-name">ExamSync</span>
+            </div>
+
+            <nav class="nav-list">
+                <a href="student-dashboard.html" class="nav-item">
+                    <span>🏠</span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="student-schedule.html" class="nav-item">
+                    <span>📅</span>
+                    <span>Exam Schedule</span>
+                </a>
+                <a href="student-exam-proof.html" class="nav-item active">
+                    <span>📄</span>
+                    <span>Exam Proof</span>
+                </a>
+                <a href="student-absence-excuse.html" class="nav-item">
+                    <span>📝</span>
+                    <span>Absence Excuse</span>
+                </a>
+                <a href="student-office-hours.html" class="nav-item">
+                    <span>👥</span>
+                    <span>Office Hours</span>
+                </a>
+                <a href="student-notifications.html" class="nav-item">
+                    <span>🔔</span>
+                    <span>Notifications</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="student-login.html" class="nav-item">
+                    <span>🚪</span>
+                    <span>Log Out</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <div class="main-area">
+            <header class="topbar">
+                <span class="role-badge">Student Portal</span>
+                <div class="topbar-actions">
+                    <a href="student-notifications.html" class="icon-btn" aria-label="Notifications">
+                        🔔
+                        <span class="notif-dot"></span>
+                    </a>
+                    <a href="student-profile.html" class="icon-btn" aria-label="Student Profile">
+                        👤
+                    </a>
+                </div>
+            </header>
+
+            <main class="content">
+                <!-- Page Header -->
+                <section class="page-header">
+                    <div class="page-header-icon">📄</div>
+                    <div>
+                        <h1 class="page-title">Exam Proof Request</h1>
+                        <p class="page-subtitle">Request and download an official PDF proof of your exam.</p>
+                    </div>
+                </section>
+
+                <!-- Proof Grid (Form + Live PDF Preview) -->
+                <section class="proof-layout">
+                    <!-- Left: Request Form -->
+                    <form class="proof-form-card" id="proofForm">
+                        <div class="proof-field">
+                            <label for="examSelect">Select Exam <span class="required">*</span></label>
+                            <select id="examSelect" class="proof-select" required>
+                                <option value="Database Systems|Tue, Jan 14, 2025|10:00 AM – 11:00 AM|Main Campus – Hall B2">
+                                    Database Systems — Tue, Jan 14, 2025 (10:00 AM – 11:00 AM)
+                                </option>
+                                <option value="Computer Networks|Thu, Jan 16, 2025|2:00 PM – 3:00 PM|Online (LMS)">
+                                    Computer Networks — Thu, Jan 16, 2025 (2:00 PM – 3:00 PM)
+                                </option>
+                                <option value="Software Engineering|Sun, Jan 19, 2025|11:00 AM – 12:30 PM|IT Building – Hall 104">
+                                    Software Engineering — Sun, Jan 19, 2025 (11:00 AM – 12:30 PM)
+                                </option>
+                                <option value="Mobile App Development|Wed, Jan 29, 2025|9:00 AM – 11:00 AM|IT Building – Lab 3">
+                                    Mobile App Development — Wed, Jan 29, 2025 (9:00 AM – 11:00 AM)
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="proof-field">
+                            <label for="purposeSelect">Purpose <span class="required">*</span></label>
+                            <select id="purposeSelect" class="proof-select" required>
+                                <option value="Attendance / Official Proof">Attendance / Official Proof</option>
+                                <option value="Workplace / Employer Excuse">Workplace / Employer Excuse</option>
+                                <option value="University Administration">University Administration</option>
+                            </select>
+                        </div>
+
+                        <label class="proof-checkbox">
+                            <input type="checkbox" id="sendCopy" checked />
+                            <span>Send a copy to the instructor (by email) – Optional</span>
+                        </label>
+
+                        <button type="submit" class="proof-btn">📄 Generate Proof (PDF)</button>
+                    </form>
+
+                    <!-- Right: Official PDF Preview -->
+                    <aside class="proof-preview-panel">
+                        <h2 class="preview-heading">Proof Preview (PDF)</h2>
+
+                        <div class="proof-document" id="proofDocument">
+                            <img src="../assets/hu-logo.jpg" alt="The Hashemite University Logo" class="proof-doc-logo" />
+                            <div class="proof-doc-uni">The Hashemite University</div>
+                            <h3 class="proof-doc-title">Official Exam Proof</h3>
+
+                            <div class="proof-doc-details">
+                                <div class="proof-detail-row">
+                                    <span>Student:</span>
+                                    <strong>Yusra</strong>
+                                </div>
+                                <div class="proof-detail-row">
+                                    <span>Course:</span>
+                                    <strong id="previewCourse">Database Systems</strong>
+                                </div>
+                                <div class="proof-detail-row">
+                                    <span>Date:</span>
+                                    <strong id="previewDate">Tue, Jan 14, 2025</strong>
+                                </div>
+                                <div class="proof-detail-row">
+                                    <span>Time:</span>
+                                    <strong id="previewTime">10:00 AM – 11:00 AM</strong>
+                                </div>
+                                <div class="proof-detail-row">
+                                    <span>Location:</span>
+                                    <strong id="previewLocation">Main Campus – Hall B2</strong>
+                                </div>
+                                <div class="proof-detail-row">
+                                    <span>Purpose:</span>
+                                    <strong id="previewPurpose">Attendance / Official Proof</strong>
+                                </div>
+                            </div>
+
+                            <div class="proof-ref-badge">Reference ID: EX-2025-014892</div>
+                        </div>
+                    </aside>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Update preview and print PDF -->
+    <script>
+        const examSelect = document.getElementById('examSelect');
+        const purposeSelect = document.getElementById('purposeSelect');
+        const proofForm = document.getElementById('proofForm');
+
+        function updatePreview() {
+            const [course, date, time, location] = examSelect.value.split('|');
+            document.getElementById('previewCourse').textContent = course;
+            document.getElementById('previewDate').textContent = date;
+            document.getElementById('previewTime').textContent = time;
+            document.getElementById('previewLocation').textContent = location;
+            document.getElementById('previewPurpose').textContent = purposeSelect.value;
+        }
+
+        examSelect.addEventListener('change', updatePreview);
+        purposeSelect.addEventListener('change', updatePreview);
+
+        proofForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            window.print();
+        });
+    </script>
+</body>
+
+</html>
