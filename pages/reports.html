@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ExamSync — Generate Reports</title>
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/reports.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Sidebar -->
+    <aside class="sidebar" aria-label="Primary Navigation">
+      <div class="brand">
+        <img src="../assets/logo.jpeg" alt="The Hashemite University Logo" class="brand-logo" />
+        <span class="brand-name">ExamSync</span>
+      </div>
+
+      <nav class="nav-list">
+        <a href="doctor-dashboard.html" class="nav-item">
+          <span>🏠</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="schedule-exam.html" class="nav-item">
+          <span>📅</span>
+          <span>Schedule Exam</span>
+        </a>
+        <a href="seating-attendance.html" class="nav-item">
+          <span>👥</span>
+          <span>Seating &amp; Attendance</span>
+        </a>
+        <a href="incidents.html" class="nav-item">
+          <span>⚠️</span>
+          <span>Incidents</span>
+        </a>
+        <a href="absence-excuses.html" class="nav-item">
+          <span>📄</span>
+          <span>Absence Excuses</span>
+        </a>
+        <a href="exam-proof.html" class="nav-item">
+          <span>✅</span>
+          <span>Exam Proof</span>
+        </a>
+        <a href="reports.html" class="nav-item active">
+          <span>📊</span>
+          <span>Reports</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="#help" class="nav-item">
+          <span>❓</span>
+          <span>Help</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-area">
+      <header class="topbar">
+        <span class="role-badge">Instructor</span>
+        <div class="topbar-actions">
+          <button type="button" class="icon-btn" aria-label="Notifications">
+            🔔
+            <span class="notif-dot"></span>
+          </button>
+          <button type="button" class="icon-btn" aria-label="Instructor Profile">
+            👤
+          </button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- Page Banner -->
+        <section class="page-banner" aria-label="Generate Reports Header">
+          <div class="page-banner-left">
+            <div class="banner-badge" aria-hidden="true">📊</div>
+            <div>
+              <h1>Generate Reports</h1>
+              <p>Select a report type and specify the required dates, time slots, or academic year.</p>
+            </div>
+          </div>
+          <div class="banner-art" aria-hidden="true">📈</div>
+        </section>
+
+        <!-- Report Builder Card -->
+        <section class="panel-card" aria-labelledby="report-type-heading">
+          <h2 id="report-type-heading" class="section-title">
+            <span aria-hidden="true">🗂️</span>
+            <span>Report Type</span>
+          </h2>
+
+          <div class="report-types-grid" role="radiogroup" aria-label="Report Type">
+            <label class="report-type-card">
+              <input type="radio" name="reportType" value="general-exams" checked />
+              <span class="type-icon" aria-hidden="true">🗓️</span>
+              <span class="type-title">General Exams Report</span>
+              <span class="type-desc">All college &amp; E-Learning exams in a date range</span>
+            </label>
+
+            <label class="report-type-card">
+              <input type="radio" name="reportType" value="potential-conflicts" />
+              <span class="type-icon" aria-hidden="true">⚠️</span>
+              <span class="type-title">Potential Conflicts Report</span>
+              <span class="type-desc">Student exam conflicts for a date &amp; time slot</span>
+            </label>
+
+            <label class="report-type-card">
+              <input type="radio" name="reportType" value="booked-halls" />
+              <span class="type-icon" aria-hidden="true">🏛️</span>
+              <span class="type-title">Booked Halls Report</span>
+              <span class="type-desc">Hall bookings &amp; capacity across days/times</span>
+            </label>
+
+            <label class="report-type-card">
+              <input type="radio" name="reportType" value="course-students-exams" />
+              <span class="type-icon" aria-hidden="true">🎓</span>
+              <span class="type-title">Course Students Exams Report</span>
+              <span class="type-desc">Exams for students in your assigned courses</span>
+            </label>
+
+            <label class="report-type-card">
+              <input type="radio" name="reportType" value="past-years-exams" />
+              <span class="type-icon" aria-hidden="true">🕰️</span>
+              <span class="type-title">Past Years Exams Report</span>
+              <span class="type-desc">Your historical exams from a past academic year</span>
+            </label>
+          </div>
+
+          <!-- Parameters & Filters -->
+          <div class="report-filters">
+            <div class="field-group">
+              <label for="report-from-date">Start / Target Date</label>
+              <input type="date" id="report-from-date" class="field-control" value="2025-01-25" />
+            </div>
+
+            <div class="field-group">
+              <label for="report-to-date">End Date (Optional)</label>
+              <input type="date" id="report-to-date" class="field-control" value="2025-01-31" />
+            </div>
+
+            <div class="field-group">
+              <label for="report-timeslot">Time Slot (Optional)</label>
+              <select id="report-timeslot" class="field-control">
+                <option value="" selected>All Time Slots</option>
+                <option value="09:00–11:00">09:00 – 11:00</option>
+                <option value="11:30–13:30">11:30 – 13:30</option>
+                <option value="14:00–16:00">14:00 – 16:00</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="report-course-section">Course / Section (Optional)</label>
+              <select id="report-course-section" class="field-control">
+                <option value="" selected>All Assigned Courses</option>
+                <option value="CS302-1">CS302 – Operating Systems (Sec 1)</option>
+                <option value="CS204-1">CS204 – Database Systems (Sec 1)</option>
+                <option value="CS101-2">CS101 – Programming (Sec 2)</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="report-building">Building (Booked Halls)</label>
+              <select id="report-building" class="field-control">
+                <option value="" selected>All Buildings</option>
+                <option value="IT">IT Building</option>
+                <option value="Engineering">Engineering Building</option>
+                <option value="Science">Science Building</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="report-academic-year">Past Academic Year</label>
+              <select id="report-academic-year" class="field-control">
+                <option value="2024-2025" selected>2024 / 2025</option>
+                <option value="2023-2024">2023 / 2024</option>
+                <option value="2022-2023">2022 / 2023</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="report-actions">
+            <button type="button" class="btn-preview" id="btn-preview-report">
+              <span>👁️</span>
+              <span>Preview Report</span>
+            </button>
+            <button type="button" class="btn-generate" id="btn-generate-report">
+              <span>⬇️</span>
+              <span>Generate Report</span>
+            </button>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

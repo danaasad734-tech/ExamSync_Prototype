@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ExamSync — Verify Exam Proof</title>
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/exam-proof.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Sidebar -->
+    <aside class="sidebar" aria-label="Primary Navigation">
+      <div class="brand">
+        <img src="../assets/logo.jpeg" alt="The Hashemite University Logo" class="brand-logo" />
+        <span class="brand-name">ExamSync</span>
+      </div>
+
+      <nav class="nav-list">
+        <a href="doctor-dashboard.html" class="nav-item">
+          <span>🏠</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="schedule-exam.html" class="nav-item">
+          <span>📅</span>
+          <span>Schedule Exam</span>
+        </a>
+        <a href="seating-attendance.html" class="nav-item">
+          <span>👥</span>
+          <span>Seating &amp; Attendance</span>
+        </a>
+        <a href="incidents.html" class="nav-item">
+          <span>⚠️</span>
+          <span>Incidents</span>
+        </a>
+        <a href="absence-excuses.html" class="nav-item">
+          <span>📄</span>
+          <span>Absence Excuses</span>
+        </a>
+        <a href="exam-proof.html" class="nav-item active">
+          <span>✅</span>
+          <span>Exam Proof</span>
+        </a>
+        <a href="reports.html" class="nav-item">
+          <span>📊</span>
+          <span>Reports</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="#help" class="nav-item">
+          <span>❓</span>
+          <span>Help</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-area">
+      <header class="topbar">
+        <span class="role-badge">Instructor</span>
+        <div class="topbar-actions">
+          <button type="button" class="icon-btn" aria-label="Notifications">
+            🔔
+            <span class="notif-dot"></span>
+          </button>
+          <button type="button" class="icon-btn" aria-label="Instructor Profile">
+            👤
+          </button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- Page Banner -->
+        <section class="page-banner" aria-label="Verify Exam Proof Header">
+          <div class="page-banner-left">
+            <div class="banner-badge" aria-hidden="true">✅</div>
+            <div>
+              <h1>Verify Exam Proof</h1>
+              <p>Review student proof of exam attendance for lecture absence verification.</p>
+            </div>
+          </div>
+          <div class="banner-art" aria-hidden="true">🧾</div>
+        </section>
+
+        <!-- Workspace Grid: Proof Queue + Selected Proof Details -->
+        <section class="proof-grid" aria-label="Exam Proof Submissions and Details">
+          <!-- Left: Incoming Student Proofs -->
+          <div class="panel-card">
+            <div class="card-top">
+              <h2>Student Proof Requests</h2>
+              <span class="count-pill">2 Pending</span>
+            </div>
+
+            <div class="proof-list" id="proof-requests-list">
+              <button type="button" class="proof-item active">
+                <div>
+                  <div class="proof-student">Sara Mahmoud (202210345)</div>
+                  <div class="proof-meta">Exam: CS302 • 28 Jan 2025, 09:00–11:00</div>
+                  <div class="proof-lecture">Missed Lecture: SE301 • 28 Jan 2025, 10:00</div>
+                </div>
+                <span class="badge-pending">Pending</span>
+              </button>
+
+              <button type="button" class="proof-item">
+                <div>
+                  <div class="proof-student">Omar Khaled (202210367)</div>
+                  <div class="proof-meta">Exam: CS204 • 27 Jan 2025, 10:00–12:00</div>
+                  <div class="proof-lecture">Missed Lecture: CS302 • 27 Jan 2025, 11:00</div>
+                </div>
+                <span class="badge-pending">Pending</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: Proof Inspection & Verification -->
+          <aside class="panel-card" aria-labelledby="proof-details-heading">
+            <div class="card-top">
+              <h2 id="proof-details-heading">Proof Details</h2>
+              <span class="badge-verified">Ref: EXP-2025-0187</span>
+            </div>
+
+            <dl class="proof-details">
+              <div class="detail-item">
+                <dt>Student</dt>
+                <dd>Sara Mahmoud (202210345)</dd>
+              </div>
+              <div class="detail-item">
+                <dt>Exam Attended</dt>
+                <dd>CS302 – Operating Systems (Hall H-203)</dd>
+              </div>
+              <div class="detail-item">
+                <dt>Exam Date &amp; Time</dt>
+                <dd>Tue, 28 Jan 2025 • 09:00 – 11:00</dd>
+              </div>
+              <div class="detail-item">
+                <dt>Lecture Overlap</dt>
+                <dd>SE301 Lecture • 28 Jan 2025 • 10:00 – 11:30</dd>
+              </div>
+              <div class="detail-item">
+                <dt>Attached Proof</dt>
+                <dd>
+                  <button type="button" class="proof-file-btn">
+                    <span>📎</span>
+                    <span>Exam_Attendance_Proof_202210345.pdf</span>
+                  </button>
+                </dd>
+              </div>
+            </dl>
+
+            <div class="verify-actions">
+              <button type="button" class="btn-decline" id="btn-decline-proof">
+                Decline Proof
+              </button>
+              <button type="button" class="btn-verify" id="btn-verify-proof">
+                ✓ Verify &amp; Excuse Lecture
+              </button>
+            </div>
+          </aside>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

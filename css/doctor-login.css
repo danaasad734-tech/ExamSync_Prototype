@@ -1,0 +1,150 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.login-page {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at top, var(--navy-800) 0%, var(--navy-950) 75%);
+  font-family: var(--font-sans, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+}
+
+.login-shell {
+  width: 100%;
+  max-width: 390px;
+}
+
+.login-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--banner-border);
+  border-radius: var(--radius-lg);
+  padding: 28px 26px 26px;
+  box-shadow: 0 18px 40px rgba(4, 12, 26, 0.45);
+}
+
+/* Brand Emblem & Title */
+.login-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.login-logo {
+  display: block;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--banner-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.login-app-name {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--navy-900);
+}
+
+/* Headings */
+.login-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.login-header h1 {
+  margin: 0 0 6px;
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--navy-900);
+}
+
+.login-header p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+/* Form Fields */
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--navy-900);
+}
+
+.form-input {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid #cbd5e1;
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.88rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.form-input::placeholder {
+  color: var(--text-muted);
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--navy-800);
+  box-shadow: 0 0 0 3px var(--info-bg);
+}
+
+/* Primary Submit Button */
+.btn-login {
+  margin-top: 6px;
+  width: 100%;
+  height: 42px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background-color: var(--amber-500);
+  color: var(--navy-950);
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(245, 166, 35, 0.28);
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.btn-login:hover {
+  background-color: var(--amber-600);
+}
+
+.btn-login:active {
+  transform: scale(0.99);
+}
+
+@media (max-width: 420px) {
+  .login-card {
+    padding: 24px 18px 22px;
+  }
+}
