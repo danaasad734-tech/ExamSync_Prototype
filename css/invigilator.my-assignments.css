@@ -7,7 +7,7 @@ aside{width:200px;background:var(--navy);padding:22px 12px;display:flex;flex-dir
 .logo-img{display:block;width:64px;height:64px;object-fit:contain;margin:0 auto 8px}
 .nav{padding:10px 12px;border-radius:8px;cursor:pointer;font-size:14px;color:#dbe6f7}
 .nav:hover{background:#17375f}
-.nav.active{background:#eaf2ff;color:var(--navy);font-weight:600}
+.nav.active{background:#ffca50;color:var(--navy);font-weight:600}
 .nav .b{float:right;background:#d62828;color:#fff;border-radius:10px;padding:0 7px;font-size:11px}
 .sp{flex:1}
 
