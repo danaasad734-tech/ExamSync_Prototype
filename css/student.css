@@ -724,3 +724,285 @@
         grid-template-columns: 1fr;
     }
 }
+
+
+/* ===== Office Hours Page ===== */
+
+.office-search-wrap {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.search-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1rem;
+    color: #6b7280;
+    pointer-events: none;
+}
+
+.office-search-input {
+    width: 100%;
+    padding: 12px 14px 12px 42px;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    background-color: #ffffff;
+    font-size: 0.92rem;
+    color: #111827;
+    box-sizing: border-box;
+    outline: none;
+}
+
+.office-search-input:focus {
+    border-color: #0b2545;
+    box-shadow: 0 0 0 2px rgba(11, 37, 69, 0.1);
+}
+
+.office-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.office-card {
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-left: 5px solid #e5b84b;
+    border-radius: 12px;
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.office-card-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 12px;
+}
+
+.instructor-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: #eff6ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+    flex-shrink: 0;
+}
+
+.instructor-name {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #111827;
+}
+
+.instructor-course {
+    margin: 2px 0 0;
+    font-size: 0.88rem;
+    color: #4b5563;
+}
+
+.office-details {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.88rem;
+    color: #374151;
+}
+
+
+/* ===== Notifications Page ===== */
+
+.notif-card {
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.notif-item {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 22px;
+    border-bottom: 1px solid #f1f5f9;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.notif-item:last-child {
+    border-bottom: none;
+}
+
+.notif-item:hover {
+    background-color: #f8fafc;
+}
+
+.notif-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.read-indicator {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1.5px solid #cbd5e1;
+    background-color: transparent;
+    flex-shrink: 0;
+}
+
+.notif-item.unread .read-indicator {
+    background-color: #e5b84b;
+    border-color: #e5b84b;
+}
+
+.notif-icon-box {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.notif-icon-box.blue {
+    background-color: #eff6ff;
+    color: #1d4ed8;
+}
+
+.notif-icon-box.green {
+    background-color: #dcfce7;
+    color: #15803d;
+}
+
+.notif-title {
+    margin: 0 0 4px;
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: #111827;
+}
+
+.notif-message {
+    margin: 0;
+    font-size: 0.88rem;
+    color: #4b5563;
+}
+
+.notif-time {
+    font-size: 0.8rem;
+    color: #6b7280;
+    white-space: nowrap;
+}
+
+.notif-empty {
+    padding: 28px;
+    text-align: center;
+    font-size: 0.92rem;
+    color: #6b7280;
+}
+
+
+/* ===== Student Profile Page ===== */
+
+.profile-card {
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    padding: 26px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding-bottom: 22px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid #e5e7eb;
+    flex-wrap: wrap;
+}
+
+.profile-avatar {
+    width: 74px;
+    height: 74px;
+    border-radius: 50%;
+    background-color: #0b2545;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.2rem;
+    flex-shrink: 0;
+}
+
+.profile-name {
+    margin: 0 0 4px;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #0b2545;
+}
+
+.profile-major {
+    margin: 0 0 8px;
+    font-size: 0.9rem;
+    color: #4b5563;
+}
+
+.profile-status {
+    display: inline-block;
+    background-color: #dcfce7;
+    color: #15803d;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 999px;
+}
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.profile-item {
+    background-color: #f8fafc;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.profile-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #6b7280;
+}
+
+.profile-value {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #111827;
+}
+
+@media (max-width: 768px) {
+    .profile-grid {
+        grid-template-columns: 1fr;
+    }
+}
