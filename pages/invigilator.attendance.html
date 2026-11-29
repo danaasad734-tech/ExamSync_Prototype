@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ExamSync - Take Attendance</title>
+<link rel="stylesheet" href="../css/invigilator.my-assignments.css">
+<link rel="stylesheet" href="../css/invigilator.attendance.css">
+</head>
+<body>
+
+<aside>
+  <div class="logo">
+    <img src="../images/logo.jpeg" alt="University logo" class="logo-img">
+    ExamSync
+  </div>
+  <div class="nav" onclick="location.href='invigilator.my-assignments.html'">📋 My Assignments</div>
+  <div class="nav active" onclick="location.href='invigilator.attendance.html'">✅ Attendance</div>
+  <div class="nav" onclick="location.href='invigilator.my-assignments.html#incident'">⚠️ Report Incident</div>
+  <div class="nav" onclick="location.href='invigilator.my-assignments.html#swap'">🔁 Request Swap</div>
+  <div class="nav" onclick="location.href='invigilator.my-assignments.html#notif'">🔔 Notifications</div>
+  <div class="nav" onclick="location.href='invigilator.my-assignments.html#profile'">👤 Profile</div>
+  <div class="sp"></div>
+  <div class="nav" onclick="logout()">🚪 Log out</div>
+</aside>
+
+<main>
+  <div class="topbar">
+    <h1>Take Attendance</h1>
+    <div class="user">👤 Invigilator: <b id="uname">-</b></div>
+  </div>
+
+  <div id="msgBox" class="note" style="display:none"></div>
+
+  <div id="content">
+    <div class="att-head">
+      <div class="cap">🎓</div>
+      <div class="eh-text">
+        <h2 id="course">-</h2>
+        <p id="when">-</p>
+      </div>
+      <span class="room-pill">📍 Room: <span id="room">-</span></span>
+    </div>
+
+    <h3 class="sec-title">Student Attendance (<span id="count">0</span> Students)</h3>
+
+    <div class="att-card" id="attCard">
+      <table class="att-table">
+        <thead>
+          <tr><th>#</th><th>Student ID</th><th>Student Name</th><th>Attendance</th></tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+
+    <div class="add-link" id="addLink" onclick="toggleAdd()">+ Add student not on the list</div>
+    <div class="add-box" id="addBox" style="display:none">
+      <input id="nsId" placeholder="Student ID">
+      <input id="nsName" placeholder="Student name">
+      <input id="nsNote" placeholder="Note (optional)">
+      <button class="act" onclick="addStudent()">Add</button>
+    </div>
+
+    <div class="err" id="attErr"></div>
+    <button id="submitBtn" class="submit-att" onclick="submitAtt()">✔ Submit Attendance</button>
+  </div>
+</main>
+
+<div id="toast"></div>
+<script src="../js/invigilator.attendance.js"></script>
+</body>
+</html>

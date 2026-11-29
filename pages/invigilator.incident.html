@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ExamSync - Report Incident</title>
+<link rel="stylesheet" href="../css/invigilator.my-assignments.css">
+<link rel="stylesheet" href="../css/invigilator.incident.css">
+</head>
+<body>
+
+<aside>
+  <div class="logo">
+    <img src="../images/logo.jpeg" alt="University logo" class="logo-img">
+    ExamSync
+  </div>
+  <div class="nav" onclick="location.href='invigilator.my-assignments.html'">📋 My Assignments</div>
+  <div class="nav" onclick="location.href='invigilator.attendance.html'">✅ Attendance</div>
+  <div class="nav active" onclick="location.href='invigilator.incident.html'">⚠️ Report Incident</div>
+  <div class="nav" onclick="location.href='invigilator.my-assignments.html#swap'">🔁 Request Swap</div>
+  <div class="nav" onclick="location.href='invigilator.my-assignments.html#notif'">🔔 Notifications</div>
+  <div class="nav" onclick="location.href='invigilator.my-assignments.html#profile'">👤 Profile</div>
+  <div class="sp"></div>
+  <div class="nav" onclick="logout()">🚪 Log out</div>
+</aside>
+
+<main>
+  <div class="topbar">
+    <h1>Report Incident</h1>
+    <div class="user">👤 Invigilator: <b id="uname">-</b></div>
+  </div>
+
+  <div class="inc-head">
+    <div class="warn">⚠️</div>
+    <div>
+      <h2>Report an Incident</h2>
+      <p>Record an exam-related issue during your duty.</p>
+    </div>
+  </div>
+
+  <div class="frm">
+    <label>Exam <span class="req">*</span></label>
+    <select id="incExam"></select>
+
+    <label>Incident Type <span class="req">*</span></label>
+    <select id="incType">
+      <option value="">Select incident type</option>
+      <option>Suspected cheating</option>
+      <option>Medical emergency</option>
+      <option>Disturbance</option>
+      <option>Technical problem</option>
+      <option>Other</option>
+    </select>
+
+    <label>Student (Optional)</label>
+    <select id="incStu"></select>
+
+    <label>Description <span class="req">*</span></label>
+    <textarea id="incDesc" placeholder="Describe what happened..."></textarea>
+
+    <div class="err" id="incErr"></div>
+
+    <div class="btn-row">
+      <button class="btn-cancel" onclick="cancelReport()">Cancel</button>
+      <button class="btn-submit" onclick="submitReport()">➤ Submit Report</button>
+    </div>
+  </div>
+</main>
+
+<div id="toast"></div>
+<script src="../js/invigilator.incident.js"></script>
+</body>
+</html>
