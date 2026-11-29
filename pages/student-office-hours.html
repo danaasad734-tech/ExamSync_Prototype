@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ExamSync — Instructor Office Hours</title>
+    <link rel="stylesheet" href="../css/variables.css" />
+    <link rel="stylesheet" href="../css/layout.css" />
+    <link rel="stylesheet" href="../css/dashboard.css" />
+    <link rel="stylesheet" href="../css/student.css" />
+</head>
+
+<body>
+    <div class="app-shell">
+        <!-- Left Sidebar -->
+        <aside class="sidebar" aria-label="Student Navigation">
+            <div class="brand">
+                <img src="../assets/hu-logo.jpg" alt="The Hashemite University Logo" class="brand-logo" />
+                <span class="brand-name">ExamSync</span>
+            </div>
+
+            <nav class="nav-list">
+                <a href="student-dashboard.html" class="nav-item">
+                    <span>🏠</span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="student-schedule.html" class="nav-item">
+                    <span>📅</span>
+                    <span>Exam Schedule</span>
+                </a>
+                <a href="student-exam-proof.html" class="nav-item">
+                    <span>📄</span>
+                    <span>Exam Proof</span>
+                </a>
+                <a href="student-absence-excuse.html" class="nav-item">
+                    <span>📝</span>
+                    <span>Absence Excuse</span>
+                </a>
+                <a href="student-office-hours.html" class="nav-item active">
+                    <span>👥</span>
+                    <span>Office Hours</span>
+                </a>
+                <a href="student-notifications.html" class="nav-item">
+                    <span>🔔</span>
+                    <span>Notifications</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="student-login.html" class="nav-item">
+                    <span>🚪</span>
+                    <span>Log Out</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <div class="main-area">
+            <header class="topbar">
+                <span class="role-badge">Student Portal</span>
+                <div class="topbar-actions">
+                    <a href="student-notifications.html" class="icon-btn" aria-label="Notifications">
+                        🔔
+                        <span class="notif-dot"></span>
+                    </a>
+                    <a href="student-profile.html" class="icon-btn" aria-label="Student Profile">
+                        👤
+                    </a>
+                </div>
+            </header>
+
+            <main class="content">
+                <!-- Page Header -->
+                <section class="page-header">
+                    <div class="page-header-icon">👥</div>
+                    <div>
+                        <h1 class="page-title">Instructor Office Hours</h1>
+                        <p class="page-subtitle">Find your course instructors and their office hours.</p>
+                    </div>
+                </section>
+
+                <!-- Search Bar -->
+                <section class="office-search-wrap">
+                    <span class="search-icon" aria-hidden="true">🔍</span>
+                    <input type="text" id="officeSearch" class="office-search-input" placeholder="Search by course, instructor, or department..." />
+                </section>
+
+                <!-- Instructors List -->
+                <section class="office-list" id="officeList" aria-label="Instructors Office Hours">
+                    <!-- Instructor 1 -->
+                    <article class="office-card">
+                        <div class="office-card-main">
+                            <div class="office-card-header">
+                                <div class="instructor-avatar" aria-hidden="true">🎓</div>
+                                <div>
+                                    <h2 class="instructor-name">Dr. Omar Khalil</h2>
+                                    <p class="instructor-course">Database Systems (CS321)</p>
+                                </div>
+                            </div>
+                            <div class="office-details">
+                                <div class="office-detail-line">📍 Engineering Building – Room E204</div>
+                                <div class="office-detail-line">📅 Office Hours: Tue, Thu • 11:00 AM – 2:00 PM</div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Instructor 2 -->
+                    <article class="office-card">
+                        <div class="office-card-main">
+                            <div class="office-card-header">
+                                <div class="instructor-avatar" aria-hidden="true">🎓</div>
+                                <div>
+                                    <h2 class="instructor-name">Dr. Laila Nasser</h2>
+                                    <p class="instructor-course">Computer Networks (CS331)</p>
+                                </div>
+                            </div>
+                            <div class="office-details">
+                                <div class="office-detail-line">📍 Engineering Building – Room E208</div>
+                                <div class="office-detail-line">📅 Office Hours: Mon, Wed • 10:00 AM – 12:00 PM</div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Instructor 3 -->
+                    <article class="office-card">
+                        <div class="office-card-main">
+                            <div class="office-card-header">
+                                <div class="instructor-avatar" aria-hidden="true">🎓</div>
+                                <div>
+                                    <h2 class="instructor-name">Dr. Ahmad Salem</h2>
+                                    <p class="instructor-course">Operating Systems (CS341)</p>
+                                </div>
+                            </div>
+                            <div class="office-details">
+                                <div class="office-detail-line">📍 Engineering Building – Room E210</div>
+                                <div class="office-detail-line">📅 Office Hours: Tue, Thu • 1:00 PM – 3:00 PM</div>
+                            </div>
+                        </div>
+                    </article>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Case-insensitive search ignoring dots and extra spaces -->
+    <script>
+        const searchInput = document.getElementById('officeSearch');
+        const officeCards = document.querySelectorAll('.office-card');
+
+        function normalizeText(str) {
+            return str.toLowerCase().replace(/[^a-z0-9\s]/g, '').replace(/\s+/g, ' ').trim();
+        }
+
+        searchInput.addEventListener('input', () => {
+            const query = normalizeText(searchInput.value);
+            officeCards.forEach((card) => {
+                const text = normalizeText(card.textContent);
+                card.style.display = text.includes(query) ? 'flex' : 'none';
+            });
+        });
+    </script>
+</body>
+
+</html>

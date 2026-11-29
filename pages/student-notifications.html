@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ExamSync — Notifications</title>
+    <link rel="stylesheet" href="../css/variables.css" />
+    <link rel="stylesheet" href="../css/layout.css" />
+    <link rel="stylesheet" href="../css/dashboard.css" />
+    <link rel="stylesheet" href="../css/student.css" />
+</head>
+
+<body>
+    <div class="app-shell">
+        <!-- Left Sidebar -->
+        <aside class="sidebar" aria-label="Student Navigation">
+            <div class="brand">
+                <img src="../assets/hu-logo.jpg" alt="The Hashemite University Logo" class="brand-logo" />
+                <span class="brand-name">ExamSync</span>
+            </div>
+
+            <nav class="nav-list">
+                <a href="student-dashboard.html" class="nav-item">
+                    <span>🏠</span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="student-schedule.html" class="nav-item">
+                    <span>📅</span>
+                    <span>Exam Schedule</span>
+                </a>
+                <a href="student-exam-proof.html" class="nav-item">
+                    <span>📄</span>
+                    <span>Exam Proof</span>
+                </a>
+                <a href="student-absence-excuse.html" class="nav-item">
+                    <span>📝</span>
+                    <span>Absence Excuse</span>
+                </a>
+                <a href="student-office-hours.html" class="nav-item">
+                    <span>👥</span>
+                    <span>Office Hours</span>
+                </a>
+                <a href="student-notifications.html" class="nav-item active">
+                    <span>🔔</span>
+                    <span>Notifications</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="student-login.html" class="nav-item">
+                    <span>🚪</span>
+                    <span>Log Out</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <div class="main-area">
+            <header class="topbar">
+                <span class="role-badge">Student Portal</span>
+                <div class="topbar-actions">
+                    <a href="student-notifications.html" class="icon-btn" aria-label="Notifications">
+                        🔔
+                        <span class="notif-dot"></span>
+                    </a>
+                    <a href="student-profile.html" class="icon-btn" aria-label="Student Profile">
+                        👤
+                    </a>
+                </div>
+            </header>
+
+            <main class="content">
+                <!-- Page Header -->
+                <section class="page-header">
+                    <div class="page-header-icon">🔔</div>
+                    <div>
+                        <h1 class="page-title">Notifications</h1>
+                        <p class="page-subtitle">Stay updated about your exams and requests.</p>
+                    </div>
+                </section>
+
+                <!-- Notification Filter Tabs -->
+                <section class="exam-filters" aria-label="Filter Notifications">
+                    <button type="button" class="filter-btn active" data-filter="all">All Notifications</button>
+                    <button type="button" class="filter-btn" data-filter="unread">Unread Only</button>
+                </section>
+
+                <!-- Notifications List Card -->
+                <section class="notif-card" aria-label="Notifications List">
+                    <!-- Notification 1 (Unread) -->
+                    <article class="notif-item unread">
+                        <div class="notif-left">
+                            <span class="read-indicator" aria-label="Unread"></span>
+                            <div class="notif-icon-box blue" aria-hidden="true">📅</div>
+                            <div>
+                                <h2 class="notif-title">Exam Schedule Updated</h2>
+                                <p class="notif-message">The time of Computer Networks has changed.</p>
+                            </div>
+                        </div>
+                        <span class="notif-time">Today, 9:24 AM</span>
+                    </article>
+
+                    <!-- Notification 2 (Read) -->
+                    <article class="notif-item">
+                        <div class="notif-left">
+                            <span class="read-indicator" aria-label="Read"></span>
+                            <div class="notif-icon-box green" aria-hidden="true">✓</div>
+                            <div>
+                                <h2 class="notif-title">Absence Excuse Approved</h2>
+                                <p class="notif-message">Your excuse for Operating Systems has been approved.</p>
+                            </div>
+                        </div>
+                        <span class="notif-time">Jan 10, 2:17 PM</span>
+                    </article>
+
+                    <!-- Empty state message -->
+                    <div class="notif-empty" id="notifEmpty" style="display: none;">
+                        No unread notifications.
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Filter notifications and mark as read on click -->
+    <script>
+        const notifFilterBtns = document.querySelectorAll('.filter-btn');
+        const notifItems = document.querySelectorAll('.notif-item');
+        const notifEmpty = document.getElementById('notifEmpty');
+        let currentFilter = 'all';
+
+        function applyNotifFilter() {
+            let visibleCount = 0;
+            notifItems.forEach((item) => {
+                const isUnread = item.classList.contains('unread');
+                if (currentFilter === 'all' || isUnread) {
+                    item.style.display = 'flex';
+                    visibleCount++;
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+            notifEmpty.style.display = visibleCount === 0 ? 'block' : 'none';
+        }
+
+        notifFilterBtns.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                notifFilterBtns.forEach((b) => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentFilter = btn.getAttribute('data-filter');
+                applyNotifFilter();
+            });
+        });
+
+        notifItems.forEach((item) => {
+            item.addEventListener('click', () => {
+                item.classList.remove('unread');
+                applyNotifFilter();
+            });
+        });
+    </script>
+</body>
+
+</html>
