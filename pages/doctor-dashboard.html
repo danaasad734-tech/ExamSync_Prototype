@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ExamSync — Instructor Dashboard</title>
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Sidebar -->
+    <aside class="sidebar" aria-label="Primary Navigation">
+      <div class="brand">
+        <img src="../assets/logo.jpeg" alt="The Hashemite University Logo" class="brand-logo" />
+        <span class="brand-name">ExamSync</span>
+      </div>
+
+      <nav class="nav-list">
+        <a href="doctor-dashboard.html" class="nav-item active">
+          <span>🏠</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="schedule-exam.html" class="nav-item">
+          <span>📅</span>
+          <span>Schedule Exam</span>
+        </a>
+        <a href="seating-attendance.html" class="nav-item">
+          <span>👥</span>
+          <span>Seating &amp; Attendance</span>
+        </a>
+        <a href="incidents.html" class="nav-item">
+          <span>⚠️</span>
+          <span>Incidents</span>
+        </a>
+        <a href="absence-excuses.html" class="nav-item">
+          <span>📄</span>
+          <span>Absence Excuses</span>
+        </a>
+        <a href="exam-proof.html" class="nav-item">
+          <span>✅</span>
+          <span>Exam Proof</span>
+        </a>
+        <a href="reports.html" class="nav-item">
+          <span>📊</span>
+          <span>Reports</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="#help" class="nav-item">
+          <span>❓</span>
+          <span>Help</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-area">
+      <header class="topbar">
+        <span class="role-badge">Instructor</span>
+        <div class="topbar-actions">
+          <button type="button" class="icon-btn" aria-label="Notifications">
+            🔔
+            <span class="notif-dot"></span>
+          </button>
+          <button type="button" class="icon-btn" aria-label="Instructor Profile">
+            👤
+          </button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- Welcome Banner -->
+        <section class="welcome-banner" aria-label="Welcome">
+          <div>
+            <h1>Welcome, Dr. Ahmed Saleh</h1>
+            <p>Instructor • Al-Hashemiyah University</p>
+          </div>
+          <div class="banner-art" aria-hidden="true">🗓️</div>
+        </section>
+
+        <!-- KPI Stat Cards -->
+        <section class="stats-grid" aria-label="Summary Metrics">
+          <article class="stat-card">
+            <div class="stat-icon blue">📅</div>
+            <div>
+              <div class="stat-value" id="upcoming-count">5</div>
+              <div class="stat-label">Upcoming Exams</div>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-icon amber">⚠️</div>
+            <div>
+              <div class="stat-value danger-text" id="conflicts-count">2</div>
+              <div class="stat-label">Conflicts</div>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-icon green">📋</div>
+            <div>
+              <div class="stat-value" id="excuses-count">3</div>
+              <div class="stat-label">Pending Excuses</div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Main 2x2 Dashboard Grid -->
+        <section class="dashboard-grid">
+          <article class="card" id="upcoming-exams">
+            <div class="card-header">
+              <h2>Upcoming Exams</h2>
+              <a href="#all-exams" class="card-link">View All</a>
+            </div>
+            <ul class="item-list" id="upcoming-exams-list">
+              <li class="list-row">
+                <div>
+                  <div class="item-title">Database Systems</div>
+                  <div class="item-meta">Mon, 27 Jan 2025 • 10:00–12:00</div>
+                </div>
+                <span class="hall-pill">H-101</span>
+              </li>
+              <li class="list-row">
+                <div>
+                  <div class="item-title">Operating Systems</div>
+                  <div class="item-meta">Tue, 28 Jan 2025 • 09:00–11:00</div>
+                </div>
+                <span class="hall-pill">H-203</span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="card alert-card" id="conflict-alerts">
+            <div class="card-header">
+              <h2 class="alert-title">⚠️ Conflict Alerts</h2>
+            </div>
+            <ul class="item-list" id="conflict-alerts-list">
+              <li class="alert-row">
+                <span aria-hidden="true">⚠️</span>
+                <div>
+                  <div class="item-title">Student schedule conflict</div>
+                  <div class="item-meta">CS101 – Mon, 27 Jan • 2 students</div>
+                </div>
+              </li>
+              <li class="alert-row">
+                <span aria-hidden="true">⚠️</span>
+                <div>
+                  <div class="item-title">Hall capacity conflict</div>
+                  <div class="item-meta">H-105 – Exceeds capacity by 8</div>
+                </div>
+              </li>
+            </ul>
+          </article>
+
+          <article class="card" id="pending-excuses">
+            <div class="card-header">
+              <h2>Pending Excuse Requests (<span id="pending-excuses-badge">3</span>)</h2>
+              <a href="#all-excuses" class="card-link">View All</a>
+            </div>
+            <ul class="item-list" id="pending-excuses-list">
+              <li class="list-row">
+                <div>
+                  <div class="item-title">Sara Mahmoud – Illness</div>
+                  <div class="item-meta">CS101 • 26 Jan</div>
+                </div>
+                <span class="status-pill">New</span>
+              </li>
+              <li class="list-row">
+                <div>
+                  <div class="item-title">Omar Khaled – Emergency</div>
+                  <div class="item-meta">CS202 • 26 Jan</div>
+                </div>
+                <span class="status-pill">New</span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="card" id="quick-actions">
+            <div class="card-header">
+              <h2>⚡ Quick Actions</h2>
+            </div>
+            <div class="actions-stack">
+              <button type="button" class="btn btn-primary" id="btn-schedule-exam">
+                + Schedule Exam
+              </button>
+              <button type="button" class="btn btn-secondary" id="btn-verify-proof">
+                📄 Verify Exam Proof
+              </button>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/mockData.js"></script>
+  <script src="../js/doctorDashboard.js"></script>
+</body>
+</html>

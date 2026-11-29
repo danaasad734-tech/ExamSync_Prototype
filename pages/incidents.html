@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ExamSync — Live Incident Monitor</title>
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/incidents.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Sidebar -->
+    <aside class="sidebar" aria-label="Primary Navigation">
+      <div class="brand">
+        <img src="../assets/logo.jpeg" alt="The Hashemite University Logo" class="brand-logo" />
+        <span class="brand-name">ExamSync</span>
+      </div>
+
+      <nav class="nav-list">
+        <a href="doctor-dashboard.html" class="nav-item">
+          <span>🏠</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="schedule-exam.html" class="nav-item">
+          <span>📅</span>
+          <span>Schedule Exam</span>
+        </a>
+        <a href="seating-attendance.html" class="nav-item">
+          <span>👥</span>
+          <span>Seating &amp; Attendance</span>
+        </a>
+        <a href="incidents.html" class="nav-item active">
+          <span>⚠️</span>
+          <span>Incidents</span>
+        </a>
+        <a href="absence-excuses.html" class="nav-item">
+          <span>📄</span>
+          <span>Absence Excuses</span>
+        </a>
+        <a href="exam-proof.html" class="nav-item">
+          <span>✅</span>
+          <span>Exam Proof</span>
+        </a>
+        <a href="reports.html" class="nav-item">
+          <span>📊</span>
+          <span>Reports</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="#help" class="nav-item">
+          <span>❓</span>
+          <span>Help</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-area">
+      <header class="topbar">
+        <span class="role-badge">Instructor</span>
+        <div class="topbar-actions">
+          <button type="button" class="icon-btn" aria-label="Notifications">
+            🔔
+            <span class="notif-dot"></span>
+          </button>
+          <button type="button" class="icon-btn" aria-label="Instructor Profile">
+            👤
+          </button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- Page Banner -->
+        <section class="page-banner" aria-label="Live Incident Monitor Header">
+          <div class="page-banner-left">
+            <div class="banner-shield" aria-hidden="true">🛡️</div>
+            <div>
+              <h1>Live Incident Monitor</h1>
+              <p>Real-time invigilator reports during ongoing exams.</p>
+            </div>
+          </div>
+          <div class="banner-signal" aria-hidden="true">📡</div>
+        </section>
+
+        <!-- Monitor Workspace -->
+        <section class="incidents-grid" aria-label="Incident Feed and Details">
+          <!-- Left: Live Feed -->
+          <div class="panel-card feed-card">
+            <div class="feed-header">
+              <h2>Incident Feed (Live)</h2>
+              <span class="live-indicator">
+                <span class="live-dot" aria-hidden="true"></span>
+                <span>Live</span>
+              </span>
+            </div>
+
+            <div class="feed-list" id="incident-feed-list">
+              <button
+                type="button"
+                class="incident-item severity-high active"
+                data-type="Suspected Cheating"
+                data-type-badge="high"
+                data-room="H-203"
+                data-student="Sara Mahmoud (202210345)"
+                data-reporter="Invigilator – A. Rashed"
+                data-time="Today, 10:12"
+              >
+                <div class="incident-main">
+                  <span class="sev-icon high" aria-hidden="true">⚠️</span>
+                  <div>
+                    <div class="incident-title">Suspected Cheating</div>
+                    <div class="incident-meta">H-203 • Sara Mahmoud (202210345)</div>
+                  </div>
+                </div>
+                <span class="incident-time">2 min ago</span>
+              </button>
+
+              <button
+                type="button"
+                class="incident-item severity-medium"
+                data-type="Unauthorized Material"
+                data-type-badge="medium"
+                data-room="H-203"
+                data-student="Omar Khaled (202210367)"
+                data-reporter="Invigilator – A. Rashed"
+                data-time="Today, 10:08"
+              >
+                <div class="incident-main">
+                  <span class="sev-icon medium" aria-hidden="true">⚠️</span>
+                  <div>
+                    <div class="incident-title">Unauthorized Material</div>
+                    <div class="incident-meta">H-203 • Omar Khaled (202210367)</div>
+                  </div>
+                </div>
+                <span class="incident-time">6 min ago</span>
+              </button>
+
+              <button
+                type="button"
+                class="incident-item severity-low"
+                data-type="Disturbance"
+                data-type-badge="low"
+                data-room="H-204"
+                data-student="Lina Hassan (202210389)"
+                data-reporter="Invigilator – M. Mansour"
+                data-time="Today, 10:03"
+              >
+                <div class="incident-main">
+                  <span class="sev-icon low" aria-hidden="true">ℹ️</span>
+                  <div>
+                    <div class="incident-title">Disturbance</div>
+                    <div class="incident-meta">H-204 • Lina Hassan (202210389)</div>
+                  </div>
+                </div>
+                <span class="incident-time">11 min ago</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: Incident Details -->
+          <aside class="panel-card details-card" aria-labelledby="incident-details-heading">
+            <h2 id="incident-details-heading" class="panel-title">Incident Details</h2>
+
+            <dl class="details-list">
+              <div class="detail-row">
+                <dt>Type</dt>
+                <dd>
+                  <span class="type-pill high" id="detail-type">Suspected Cheating</span>
+                </dd>
+              </div>
+
+              <div class="detail-row">
+                <dt>Room</dt>
+                <dd id="detail-room">H-203</dd>
+              </div>
+
+              <div class="detail-row">
+                <dt>Student</dt>
+                <dd id="detail-student">
+                  Sara Mahmoud<br />
+                  <span class="student-sub">(202210345)</span>
+                </dd>
+              </div>
+
+              <div class="detail-row">
+                <dt>Reported by</dt>
+                <dd id="detail-reporter">Invigilator – A. Rashed</dd>
+              </div>
+
+              <div class="detail-row">
+                <dt>Time</dt>
+                <dd id="detail-time">Today, 10:12</dd>
+              </div>
+            </dl>
+          </aside>
+
+          <!-- Bottom Full-Width: Doctor Response -->
+          <section class="panel-card response-card" aria-labelledby="doctor-response-heading">
+            <h2 id="doctor-response-heading" class="panel-title">
+              <span aria-hidden="true">✏️</span>
+              <span>Doctor Response</span>
+            </h2>
+
+            <label for="doctor-instruction" class="sr-only">Doctor Instruction or Decision</label>
+            <textarea
+              id="doctor-instruction"
+              class="response-textarea"
+              rows="3"
+              placeholder="Enter your instruction or decision (e.g., check the student, confiscate material, issue a report)..."
+            ></textarea>
+
+            <div class="response-actions">
+              <button type="button" class="btn-resolve" id="btn-mark-resolved">
+                Mark as Resolved
+              </button>
+              <button type="button" class="btn-send" id="btn-send-instruction">
+                <span>➤</span>
+                <span>Send Instruction</span>
+              </button>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/mockData.js"></script>
+  <script src="../js/doctorDashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ExamSync — Schedule Exam &amp; Book Hall</title>
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/schedule-exam.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Sidebar -->
+    <aside class="sidebar" aria-label="Primary Navigation">
+      <div class="brand">
+        <img src="../assets/logo.jpeg" alt="The Hashemite University Logo" class="brand-logo" />
+        <span class="brand-name">ExamSync</span>
+      </div>
+
+      <nav class="nav-list">
+        <a href="doctor-dashboard.html" class="nav-item">
+          <span>🏠</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="schedule-exam.html" class="nav-item active">
+          <span>📅</span>
+          <span>Schedule Exam</span>
+        </a>
+        <a href="seating-attendance.html" class="nav-item">
+          <span>👥</span>
+          <span>Seating &amp; Attendance</span>
+        </a>
+        <a href="incidents.html" class="nav-item">
+          <span>⚠️</span>
+          <span>Incidents</span>
+        </a>
+        <a href="absence-excuses.html" class="nav-item">
+          <span>📄</span>
+          <span>Absence Excuses</span>
+        </a>
+        <a href="exam-proof.html" class="nav-item">
+          <span>✅</span>
+          <span>Exam Proof</span>
+        </a>
+        <a href="reports.html" class="nav-item">
+          <span>📊</span>
+          <span>Reports</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="#help" class="nav-item">
+          <span>❓</span>
+          <span>Help</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-area">
+      <header class="topbar">
+        <span class="role-badge">Instructor</span>
+        <div class="topbar-actions">
+          <button type="button" class="icon-btn" aria-label="Notifications">
+            🔔
+            <span class="notif-dot"></span>
+          </button>
+          <button type="button" class="icon-btn" aria-label="Instructor Profile">
+            👤
+          </button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- Page Banner -->
+        <section class="page-banner" aria-label="Schedule Exam Header">
+          <div class="page-banner-left">
+            <div class="banner-badge" aria-hidden="true">📅</div>
+            <div>
+              <h1>Schedule Exam &amp; Book Hall</h1>
+              <p>Create an exam, check student conflicts, and book a suitable hall.</p>
+            </div>
+          </div>
+          <div class="banner-calendar" aria-hidden="true">🗓️</div>
+        </section>
+
+        <!-- Main Workspace Grid -->
+        <form id="schedule-exam-form" class="schedule-layout">
+          <div class="form-column">
+            <!-- Exam Details Card -->
+            <section class="panel-card" aria-labelledby="exam-details-heading">
+              <h2 id="exam-details-heading" class="panel-title">Exam Details</h2>
+
+              <div class="form-row-2">
+                <div class="field-group">
+                  <label for="course-select">Course <span class="req">*</span></label>
+                  <select id="course-select" class="field-control" required>
+                    <option value="CS302" selected>CS302 – Operating Systems</option>
+                    <option value="CS204">CS204 – Database Systems</option>
+                    <option value="SE301">SE301 – Software Testing</option>
+                  </select>
+                </div>
+
+                <div class="field-group">
+                  <label for="expected-students">Expected Students <span class="req">*</span></label>
+                  <input
+                    type="number"
+                    id="expected-students"
+                    class="field-control"
+                    value="120"
+                    min="1"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="form-row-3">
+                <div class="field-group">
+                  <label for="exam-date">Exam Date <span class="req">*</span></label>
+                  <input
+                    type="date"
+                    id="exam-date"
+                    class="field-control"
+                    value="2025-01-28"
+                    required
+                  />
+                </div>
+
+                <div class="field-group">
+                  <label for="start-time">Start Time <span class="req">*</span></label>
+                  <input
+                    type="time"
+                    id="start-time"
+                    class="field-control"
+                    value="09:00"
+                    required
+                  />
+                </div>
+
+                <div class="field-group">
+                  <label for="end-time">End Time <span class="req">*</span></label>
+                  <input
+                    type="time"
+                    id="end-time"
+                    class="field-control"
+                    value="11:00"
+                    required
+                  />
+                </div>
+              </div>
+            </section>
+
+            <!-- Available Halls Table Card -->
+            <section class="panel-card" aria-labelledby="available-halls-heading">
+              <h2 id="available-halls-heading" class="panel-title">
+                Available Halls
+                <span class="filter-note" id="capacity-filter-label">(Filtered by Capacity ≥ 120)</span>
+              </h2>
+
+              <div class="table-wrap">
+                <table class="halls-table">
+                  <thead>
+                    <tr>
+                      <th scope="col" class="col-radio"><span class="sr-only">Select</span></th>
+                      <th scope="col">Hall</th>
+                      <th scope="col">Capacity</th>
+                      <th scope="col">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="available-halls-body">
+                    <tr class="hall-row selected" data-capacity="150">
+                      <td class="col-radio">
+                        <input type="radio" name="selectedHall" value="H-203" checked />
+                      </td>
+                      <td class="hall-code">H-203</td>
+                      <td>150</td>
+                      <td><span class="status-available">Available</span></td>
+                    </tr>
+                    <tr class="hall-row" data-capacity="140">
+                      <td class="col-radio">
+                        <input type="radio" name="selectedHall" value="H-204" />
+                      </td>
+                      <td class="hall-code">H-204</td>
+                      <td>140</td>
+                      <td><span class="status-available">Available</span></td>
+                    </tr>
+                    <tr class="hall-row" data-capacity="200">
+                      <td class="col-radio">
+                        <input type="radio" name="selectedHall" value="H-301" />
+                      </td>
+                      <td class="hall-code">H-301</td>
+                      <td>200</td>
+                      <td><span class="status-available">Available</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+
+          <!-- Right Sidebar: Student Conflict Preview -->
+          <aside class="conflict-column" aria-label="Student Conflict Preview">
+            <div class="conflict-card">
+              <div class="conflict-header">
+                <span class="conflict-icon" aria-hidden="true">⚠️</span>
+                <h2>Student Conflict Preview</h2>
+              </div>
+
+              <div class="conflict-summary">
+                <span class="conflict-mini-icon" aria-hidden="true">📅</span>
+                <p id="conflict-summary-text">
+                  <strong>2 students</strong> have a schedule conflict.
+                </p>
+              </div>
+
+              <button type="button" class="btn-view-students" id="btn-view-students">
+                View Students
+              </button>
+            </div>
+          </aside>
+
+          <!-- Bottom Action Bar -->
+          <div class="form-actions">
+            <a href="doctor-dashboard.html" class="btn-cancel">Cancel</a>
+            <button type="submit" class="btn-save">Book Hall &amp; Save</button>
+          </div>
+        </form>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/mockData.js"></script>
+  <script src="../js/doctorDashboard.js"></script>
+</body>
+</html>

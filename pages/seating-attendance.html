@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ExamSync — Seating &amp; Attendance</title>
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/seating-attendance.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Sidebar -->
+    <aside class="sidebar" aria-label="Primary Navigation">
+      <div class="brand">
+        <img src="../assets/logo.jpeg" alt="The Hashemite University Logo" class="brand-logo" />
+        <span class="brand-name">ExamSync</span>
+      </div>
+
+      <nav class="nav-list">
+        <a href="doctor-dashboard.html" class="nav-item">
+          <span>🏠</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="schedule-exam.html" class="nav-item">
+          <span>📅</span>
+          <span>Schedule Exam</span>
+        </a>
+        <a href="seating-attendance.html" class="nav-item active">
+          <span>👥</span>
+          <span>Seating &amp; Attendance</span>
+        </a>
+        <a href="incidents.html" class="nav-item">
+          <span>⚠️</span>
+          <span>Incidents</span>
+        </a>
+        <a href="absence-excuses.html" class="nav-item">
+          <span>📄</span>
+          <span>Absence Excuses</span>
+        </a>
+        <a href="exam-proof.html" class="nav-item">
+          <span>✅</span>
+          <span>Exam Proof</span>
+        </a>
+        <a href="reports.html" class="nav-item">
+          <span>📊</span>
+          <span>Reports</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="#help" class="nav-item">
+          <span>❓</span>
+          <span>Help</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-area">
+      <header class="topbar">
+        <span class="role-badge">Instructor</span>
+        <div class="topbar-actions">
+          <button type="button" class="icon-btn" aria-label="Notifications">
+            🔔
+            <span class="notif-dot"></span>
+          </button>
+          <button type="button" class="icon-btn" aria-label="Instructor Profile">
+            👤
+          </button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- Page Banner -->
+        <section class="page-banner" aria-label="Seating and Attendance Header">
+          <div class="page-banner-left">
+            <div class="banner-badge" aria-hidden="true">👥</div>
+            <div>
+              <h1>Seating &amp; Attendance</h1>
+              <p>View the seating plan and record student attendance.</p>
+            </div>
+          </div>
+          <div class="banner-illustration" aria-hidden="true">🪑</div>
+        </section>
+
+        <!-- Exam Context Strip -->
+        <section class="exam-meta-grid" aria-label="Selected Exam Information">
+          <article class="meta-card">
+            <div class="meta-icon" aria-hidden="true">📘</div>
+            <div>
+              <div class="meta-label">Course</div>
+              <div class="meta-value">CS302 – Operating Systems</div>
+            </div>
+          </article>
+
+          <article class="meta-card">
+            <div class="meta-icon" aria-hidden="true">📅</div>
+            <div>
+              <div class="meta-label">Date</div>
+              <div class="meta-value">Tue, 28 Jan 2025</div>
+            </div>
+          </article>
+
+          <article class="meta-card meta-card-split">
+            <div class="meta-split-item">
+              <div class="meta-icon" aria-hidden="true">📍</div>
+              <div>
+                <div class="meta-label">Hall</div>
+                <div class="meta-value">H-203 (150 seats)</div>
+              </div>
+            </div>
+            <div class="meta-divider" aria-hidden="true"></div>
+            <div class="meta-split-item">
+              <div class="meta-icon" aria-hidden="true">👥</div>
+              <div>
+                <div class="meta-label">Students</div>
+                <div class="meta-value">120</div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- View Tabs -->
+        <div class="tabs-bar" role="tablist" aria-label="Roster and Seating Views">
+          <button
+            type="button"
+            class="tab-btn active"
+            role="tab"
+            aria-selected="true"
+            id="tab-roster"
+          >
+            Student Roster
+          </button>
+          <button
+            type="button"
+            class="tab-btn"
+            role="tab"
+            aria-selected="false"
+            id="tab-seating"
+          >
+            Seating Plan
+          </button>
+        </div>
+
+        <!-- Student Roster Panel -->
+        <section class="roster-panel" aria-labelledby="tab-roster">
+          <div class="table-wrap">
+            <table class="roster-table">
+              <thead>
+                <tr>
+                  <th scope="col" class="col-check">
+                    <input type="checkbox" id="select-all-rows" aria-label="Select all students" />
+                  </th>
+                  <th scope="col" class="col-num">#</th>
+                  <th scope="col">Student ID</th>
+                  <th scope="col">Student Name</th>
+                  <th scope="col">Seat No.</th>
+                  <th scope="col" class="col-present">Present</th>
+                </tr>
+              </thead>
+              <tbody id="attendance-roster-body">
+                <tr>
+                  <td class="col-check">
+                    <input type="checkbox" class="row-select" aria-label="Select Sara Mahmoud" />
+                  </td>
+                  <td class="col-num">1</td>
+                  <td class="student-id">202210345</td>
+                  <td class="student-name">Sara Mahmoud</td>
+                  <td><span class="seat-code">A-01</span></td>
+                  <td class="col-present">
+                    <input
+                      type="checkbox"
+                      class="present-check"
+                      checked
+                      aria-label="Mark Sara Mahmoud present"
+                    />
+                  </td>
+                </tr>
+
+                <tr>
+                  <td class="col-check">
+                    <input type="checkbox" class="row-select" aria-label="Select Omar Khaled" />
+                  </td>
+                  <td class="col-num">2</td>
+                  <td class="student-id">202210367</td>
+                  <td class="student-name">Omar Khaled</td>
+                  <td><span class="seat-code">A-02</span></td>
+                  <td class="col-present">
+                    <input
+                      type="checkbox"
+                      class="present-check"
+                      checked
+                      aria-label="Mark Omar Khaled present"
+                    />
+                  </td>
+                </tr>
+
+                <tr>
+                  <td class="col-check">
+                    <input type="checkbox" class="row-select" aria-label="Select Lina Hassan" />
+                  </td>
+                  <td class="col-num">3</td>
+                  <td class="student-id">202210389</td>
+                  <td class="student-name">Lina Hassan</td>
+                  <td><span class="seat-code">A-03</span></td>
+                  <td class="col-present">
+                    <input
+                      type="checkbox"
+                      class="present-check"
+                      aria-label="Mark Lina Hassan present"
+                    />
+                  </td>
+                </tr>
+
+                <tr>
+                  <td class="col-check">
+                    <input type="checkbox" class="row-select" aria-label="Select Yousef Ali" />
+                  </td>
+                  <td class="col-num">4</td>
+                  <td class="student-id">202210401</td>
+                  <td class="student-name">Yousef Ali</td>
+                  <td><span class="seat-code">A-04</span></td>
+                  <td class="col-present">
+                    <input
+                      type="checkbox"
+                      class="present-check"
+                      checked
+                      aria-label="Mark Yousef Ali present"
+                    />
+                  </td>
+                </tr>
+
+                <tr>
+                  <td class="col-check">
+                    <input type="checkbox" class="row-select" aria-label="Select Maya Nabil" />
+                  </td>
+                  <td class="col-num">5</td>
+                  <td class="student-id">202210417</td>
+                  <td class="student-name">Maya Nabil</td>
+                  <td><span class="seat-code">A-05</span></td>
+                  <td class="col-present">
+                    <input
+                      type="checkbox"
+                      class="present-check"
+                      aria-label="Mark Maya Nabil present"
+                    />
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Footer Summary & Actions -->
+          <div class="roster-footer">
+            <div class="present-badge" id="present-counter">Present: 3 / 5</div>
+
+            <div class="footer-actions">
+              <button type="button" class="btn-export" id="btn-export-list">
+                <span>📥</span>
+                <span>Export List</span>
+              </button>
+              <button type="button" class="btn-save-attendance" id="btn-save-attendance">
+                <span>✓</span>
+                <span>Save Attendance</span>
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/mockData.js"></script>
+  <script src="../js/doctorDashboard.js"></script>
+</body>
+</html>

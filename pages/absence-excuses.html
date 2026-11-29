@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ExamSync — Manage Absence Excuses</title>
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/absence-excuses.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Sidebar -->
+    <aside class="sidebar" aria-label="Primary Navigation">
+      <div class="brand">
+        <img src="../assets/logo.jpeg" alt="The Hashemite University Logo" class="brand-logo" />
+        <span class="brand-name">ExamSync</span>
+      </div>
+
+      <nav class="nav-list">
+        <a href="doctor-dashboard.html" class="nav-item">
+          <span>🏠</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="schedule-exam.html" class="nav-item">
+          <span>📅</span>
+          <span>Schedule Exam</span>
+        </a>
+        <a href="seating-attendance.html" class="nav-item">
+          <span>👥</span>
+          <span>Seating &amp; Attendance</span>
+        </a>
+        <a href="incidents.html" class="nav-item">
+          <span>⚠️</span>
+          <span>Incidents</span>
+        </a>
+        <a href="absence-excuses.html" class="nav-item active">
+          <span>📄</span>
+          <span>Absence Excuses</span>
+        </a>
+        <a href="exam-proof.html" class="nav-item">
+          <span>✅</span>
+          <span>Exam Proof</span>
+        </a>
+        <a href="reports.html" class="nav-item">
+          <span>📊</span>
+          <span>Reports</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="#help" class="nav-item">
+          <span>❓</span>
+          <span>Help</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-area">
+      <header class="topbar">
+        <span class="role-badge">Instructor</span>
+        <div class="topbar-actions">
+          <button type="button" class="icon-btn" aria-label="Notifications">
+            🔔
+            <span class="notif-dot"></span>
+          </button>
+          <button type="button" class="icon-btn" aria-label="Instructor Profile">
+            👤
+          </button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- Page Banner -->
+        <section class="page-banner" aria-label="Manage Absence Excuses Header">
+          <div class="page-banner-left">
+            <div class="banner-doc-icon" aria-hidden="true">📄</div>
+            <div>
+              <h1>Manage Absence Excuses</h1>
+              <p>Review students' absence excuses and take action.</p>
+            </div>
+          </div>
+          <div class="banner-checklist" aria-hidden="true">📋</div>
+        </section>
+
+        <!-- Filter & Search Bar -->
+        <section class="filters-bar" aria-label="Filter Excuses">
+          <div class="filter-group">
+            <label for="filter-status" class="filter-label">Status:</label>
+            <select id="filter-status" class="filter-select">
+              <option value="pending" selected>Pending</option>
+              <option value="all">All Statuses</option>
+              <option value="approved">Approved</option>
+              <option value="rejected">Rejected</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="filter-course" class="filter-label">Course:</label>
+            <select id="filter-course" class="filter-select">
+              <option value="all" selected>All Courses</option>
+              <option value="CS101">CS101</option>
+              <option value="CS202">CS202</option>
+              <option value="CS302">CS302</option>
+            </select>
+          </div>
+
+          <div class="search-box">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <label for="search-student" class="sr-only">Search by student ID or name</label>
+            <input
+              type="search"
+              id="search-student"
+              class="search-input"
+              placeholder="Search by student ID or name..."
+            />
+          </div>
+        </section>
+
+        <!-- Absence Excuses Table -->
+        <section class="panel-card table-card" aria-label="Absence Excuses List">
+          <div class="table-wrap">
+            <table class="excuses-table">
+              <thead>
+                <tr>
+                  <th scope="col">Student</th>
+                  <th scope="col">Course</th>
+                  <th scope="col">Exam Date</th>
+                  <th scope="col">Excuse</th>
+                  <th scope="col">Attachment</th>
+                  <th scope="col">Status</th>
+                  <th scope="col" class="col-action">Action</th>
+                </tr>
+              </thead>
+              <tbody id="excuses-table-body">
+                <tr>
+                  <td>
+                    <div class="student-name">Sara Mahmoud</div>
+                    <div class="student-id">(202210345)</div>
+                  </td>
+                  <td class="course-code">CS101</td>
+                  <td>26 Jan 2025</td>
+                  <td>Illness</td>
+                  <td>
+                    <button type="button" class="pdf-pill">
+                      <span aria-hidden="true">📎</span>
+                      <span>PDF</span>
+                    </button>
+                  </td>
+                  <td>
+                    <span class="status-pending">Pending</span>
+                  </td>
+                  <td class="col-action">
+                    <div class="action-btns">
+                      <button
+                        type="button"
+                        class="btn-approve"
+                        aria-label="Approve excuse for Sara Mahmoud"
+                        title="Approve"
+                      >
+                        ✓
+                      </button>
+                      <button
+                        type="button"
+                        class="btn-reject"
+                        aria-label="Reject excuse for Sara Mahmoud"
+                        title="Reject"
+                      >
+                        ✕
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>
+                    <div class="student-name">Omar Khaled</div>
+                    <div class="student-id">(202210367)</div>
+                  </td>
+                  <td class="course-code">CS202</td>
+                  <td>26 Jan 2025</td>
+                  <td>Emergency</td>
+                  <td>
+                    <button type="button" class="pdf-pill">
+                      <span aria-hidden="true">📎</span>
+                      <span>PDF</span>
+                    </button>
+                  </td>
+                  <td>
+                    <span class="status-pending">Pending</span>
+                  </td>
+                  <td class="col-action">
+                    <div class="action-btns">
+                      <button
+                        type="button"
+                        class="btn-approve"
+                        aria-label="Approve excuse for Omar Khaled"
+                        title="Approve"
+                      >
+                        ✓
+                      </button>
+                      <button
+                        type="button"
+                        class="btn-reject"
+                        aria-label="Reject excuse for Omar Khaled"
+                        title="Reject"
+                      >
+                        ✕
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>
+                    <div class="student-name">Lina Hassan</div>
+                    <div class="student-id">(202210389)</div>
+                  </td>
+                  <td class="course-code">CS302</td>
+                  <td>27 Jan 2025</td>
+                  <td>Medical</td>
+                  <td>
+                    <button type="button" class="pdf-pill">
+                      <span aria-hidden="true">📎</span>
+                      <span>PDF</span>
+                    </button>
+                  </td>
+                  <td>
+                    <span class="status-pending">Pending</span>
+                  </td>
+                  <td class="col-action">
+                    <div class="action-btns">
+                      <button
+                        type="button"
+                        class="btn-approve"
+                        aria-label="Approve excuse for Lina Hassan"
+                        title="Approve"
+                      >
+                        ✓
+                      </button>
+                      <button
+                        type="button"
+                        class="btn-reject"
+                        aria-label="Reject excuse for Lina Hassan"
+                        title="Reject"
+                      >
+                        ✕
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Schedule Makeup Exam Card -->
+        <section class="panel-card makeup-card" aria-labelledby="makeup-exam-heading">
+          <h2 id="makeup-exam-heading" class="makeup-title">
+            <span aria-hidden="true">📅</span>
+            <span>Schedule Makeup Exam</span>
+          </h2>
+
+          <form id="makeup-exam-form" class="makeup-grid">
+            <div class="field-group">
+              <label for="makeup-course">Course <span class="req">*</span></label>
+              <select id="makeup-course" class="field-control" required>
+                <option value="CS101" selected>CS101</option>
+                <option value="CS202">CS202</option>
+                <option value="CS302">CS302</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="makeup-date">Makeup Date <span class="req">*</span></label>
+              <input
+                type="date"
+                id="makeup-date"
+                class="field-control"
+                value="2025-01-30"
+                required
+              />
+            </div>
+
+            <div class="field-group">
+              <label for="makeup-time">Time <span class="req">*</span></label>
+              <select id="makeup-time" class="field-control" required>
+                <option value="10:00–12:00" selected>10:00 – 12:00</option>
+                <option value="12:30–14:30">12:30 – 14:30</option>
+                <option value="15:00–17:00">15:00 – 17:00</option>
+              </select>
+            </div>
+
+            <div class="makeup-submit-wrap">
+              <button type="submit" class="btn-schedule">Schedule</button>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/mockData.js"></script>
+  <script src="../js/doctorDashboard.js"></script>
+</body>
+</html>
