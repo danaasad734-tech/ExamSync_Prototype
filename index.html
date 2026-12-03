@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ExamSync — Gateway Portal</title>
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/gateway.css" />
+</head>
+<body class="gateway-page">
+  <main class="gateway-container">
+    <header class="gateway-header">
+      <img src="assets/logo.jpeg" alt="The Hashemite University Logo" class="gateway-logo" />
+      <h1 class="gateway-university">The Hashemite University</h1>
+      <div class="gateway-subtitle-row">
+        <span class="gateway-line"></span>
+        <p class="gateway-subtitle">ExamSync — Gateway Portal</p>
+        <span class="gateway-line"></span>
+      </div>
+    </header>
+
+    <p class="gateway-prompt">Select your role to proceed to login</p>
+
+    <section class="role-grid" aria-label="Role selection">
+      <!-- Update href paths if your teammates named their login/dashboard files differently -->
+      <a href="pages/student-login.html" class="role-card">
+        <span class="role-icon" aria-hidden="true">🎓</span>
+        <span class="role-title">Student</span>
+        <span class="role-arrow" aria-hidden="true">&rarr;</span>
+      </a>
+
+      <a href="pages/doctor-login.html" class="role-card">
+        <span class="role-icon" aria-hidden="true">👨‍🏫</span>
+        <span class="role-title">Faculty / Doctor</span>
+        <span class="role-arrow" aria-hidden="true">&rarr;</span>
+      </a>
+
+      <a href="pages/invigilator.login.html" class="role-card">
+        <span class="role-icon" aria-hidden="true">🛡️</span>
+        <span class="role-title">Exam Proctor / Invigilator</span>
+        <span class="role-arrow" aria-hidden="true">&rarr;</span>
+      </a>
+
+      <a href="pages/admin-login.html" class="role-card">
+        <span class="role-icon" aria-hidden="true">⚙️</span>
+        <span class="role-title">Administrator</span>
+        <span class="role-arrow" aria-hidden="true">&rarr;</span>
+      </a>
+    </section>
+
+    <footer class="gateway-footer" aria-hidden="true">
+      <span class="gateway-line"></span>
+      <span class="footer-cap">🎓</span>
+      <span class="gateway-line"></span>
+    </footer>
+  </main>
+</body>
+</html>
