@@ -38,17 +38,17 @@
     </div>
   </div>
 
-  <div class="frm">
+   <div class="frm">
     <label>Exam to Swap <span class="req">*</span></label>
     <select id="swExam"></select>
 
     <label>Reason <span class="req">*</span></label>
     <textarea id="swReason" placeholder="Provide a reason for the swap request..."></textarea>
 
-    <label>Replacement Invigilator <span class="opt-txt">(Optional)</span></label>
+    <label>Replacement Invigilator <span class="req">*</span></label>
     <select id="swRep"></select>
 
-    <div class="info-line">ⓘ Your request will be sent for approval by the exam administration.</div>
+    <div class="info-line">ⓘ Your request will be sent to the selected invigilator, who can accept or reject it.</div>
 
     <div class="err" id="swErr"></div>
 
@@ -57,6 +57,13 @@
       <button class="btn-submit" onclick="submitSwap()">➤ Submit Request</button>
     </div>
   </div>
+
+  <h3 class="sec-h">My Swap Requests</h3>
+  <div id="myReqs"></div>
+
+  <h3 class="sec-h">Incoming Swap Requests <small>(sent to you by other invigilators)</small></h3>
+  <div class="err" id="inErr"></div>
+  <div id="inReqs"></div>
 </main>
 
 <div id="toast"></div>
