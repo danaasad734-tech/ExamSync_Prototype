@@ -20,6 +20,6 @@ body{
 .login-card input{width:100%;padding:11px;border:1px solid #cfd9e8;border-radius:8px;font-size:14px}
 
 button.act{border:0;border-radius:8px;padding:7px 12px;cursor:pointer;background:var(--blue);color:#fff;font-size:13px}
-.login-btn{width:100%;margin-top:18px;padding:12px!important;font-size:15px!important}
+.login-btn{width:100%;margin-top:18px;padding:12px!important;font-size:15px!important;background:#e3b448!important;color:#14213d!important;font-weight:700}
 
 .err{color:#d62828;font-size:13px;margin-top:8px;min-height:18px}
