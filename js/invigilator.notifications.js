@@ -10,9 +10,17 @@ var defaults = [
   {type:"swap",     title:"Swap Decision",  text:"Your swap request for Computer Networks has been approved.", ago:"1 day ago", unread:false}
 ];
 
-var notifs = JSON.parse(sessionStorage.getItem("notifications") || "null") || defaults;
+var KEY = "notifications_" + currentUser;               
+var notifs = JSON.parse(sessionStorage.getItem(KEY) || "null") || defaults;
 
-var icons = {assign:"📅", change:"🔁", reminder:"🕒", swap:"✅"};
+var fresh = JSON.parse(sessionStorage.getItem("swapNotifs_" + currentUser) || "[]");
+if(fresh.length){
+  notifs = fresh.concat(notifs);
+  sessionStorage.removeItem("swapNotifs_" + currentUser);
+  sessionStorage.setItem(KEY, JSON.stringify(notifs));
+}
+
+var icons = {assign:"📅", change:"🔁", reminder:"🕒", swap:"✅", swapreq:"📨", swapno:"❌"};
 
 function $(id){ return document.getElementById(id); }
 
@@ -21,7 +29,7 @@ function esc(s){
 }
 
 function save(){
-  sessionStorage.setItem("notifications", JSON.stringify(notifs));
+  sessionStorage.setItem(KEY, JSON.stringify(notifs));
 }
 
 function logout(){

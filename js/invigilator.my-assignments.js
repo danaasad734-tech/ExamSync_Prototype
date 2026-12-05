@@ -18,6 +18,8 @@ exams.forEach(function(e){
     e.done    = savedState[e.id].done;
   }
 });
+var examOwners = JSON.parse(sessionStorage.getItem("examOwners") || "{}");
+exams = exams.filter(function(e){ return !examOwners[e.id] || examOwners[e.id] === currentUser; });
 
 function saveState(){
   var s = {};

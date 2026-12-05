@@ -26,3 +26,20 @@
   .btn-row{flex-direction:column}
   .btn-cancel{flex:none}
 }
+.sec-h{color:var(--navy);font-size:17px;margin:26px 0 10px}
+.sec-h small{font-weight:400;color:var(--muted);font-size:13px}
+.req-table{background:#fff;border-radius:12px;box-shadow:0 2px 6px #0b25451a;overflow:hidden;max-width:900px;border-collapse:collapse;width:100%}
+.req-table th,.req-table td{padding:10px 14px;text-align:left;font-size:14px}
+.req-table th{background:#f2f6fc;color:var(--navy);font-size:13px}
+.pill{display:inline-block;padding:4px 12px;border-radius:14px;font-size:12px;font-weight:700}
+.pill.Pending{background:#fdf0c4;color:#8a6100}
+.pill.Accepted{background:#d6f3e1;color:#14703d}
+.pill.Rejected{background:#fbd9d9;color:#b3261e}
+.in-card{background:#fff;border:1px solid #e1e9f5;border-radius:12px;padding:16px 18px;margin-bottom:12px;box-shadow:0 2px 6px #0b25451a;max-width:900px}
+.in-card h4{color:var(--navy);font-size:15px}
+.in-card p{font-size:13px;color:var(--muted);margin-top:4px;line-height:1.5}
+.in-card .in-row{display:flex;gap:8px;margin-top:12px;align-items:center}
+.in-card input{flex:1;padding:9px 12px;border:1px solid #d5deeb;border-radius:8px;font-size:13px}
+.btn-ok,.btn-no{border:0;border-radius:8px;padding:9px 16px;color:#fff;font-weight:600;cursor:pointer}
+.btn-ok{background:#14703d}
+.btn-no{background:#b3261e}
