@@ -1007,3 +1007,39 @@
         grid-template-columns: 1fr;
     }
 }
+
+
+/* ===== Export to Calendar Button ===== */
+
+.schedule-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+}
+
+.schedule-toolbar .exam-filters {
+    margin-bottom: 0;
+}
+
+.export-btn {
+    padding: 9px 18px;
+    background-color: #e5b84b;
+    color: #0b2545;
+    border: none;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 2px 6px rgba(11, 37, 69, 0.12);
+    transition: background-color 0.2s ease;
+}
+
+.export-btn:hover {
+    background-color: #d4a638;
+}

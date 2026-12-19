@@ -80,14 +80,20 @@
                     </div>
                 </section>
 
-                <!-- Exam Type Filter Tabs -->
-                <section class="exam-filters" aria-label="Filter by Exam Type">
-                    <button type="button" class="filter-btn active" data-filter="all">All Exams</button>
-                    <button type="button" class="filter-btn" data-filter="first">First</button>
-                    <button type="button" class="filter-btn" data-filter="second">Second</button>
-                    <button type="button" class="filter-btn" data-filter="midterm">Midterm</button>
-                    <button type="button" class="filter-btn" data-filter="final">Final</button>
-                </section>
+                <!-- Toolbar: Filter Tabs + Export to Calendar Button (ADDED) -->
+                <div class="schedule-toolbar">
+                    <section class="exam-filters" aria-label="Filter by Exam Type">
+                        <button type="button" class="filter-btn active" data-filter="all">All Exams</button>
+                        <button type="button" class="filter-btn" data-filter="first">First</button>
+                        <button type="button" class="filter-btn" data-filter="second">Second</button>
+                        <button type="button" class="filter-btn" data-filter="midterm">Midterm</button>
+                        <button type="button" class="filter-btn" data-filter="final">Final</button>
+                    </section>
+
+                    <button type="button" id="exportCalendarBtn" class="export-btn">
+                        📅 Export to Calendar
+                    </button>
+                </div>
 
                 <!-- Exam Cards List -->
                 <section class="schedule-list" aria-label="Scheduled Exams">
@@ -182,6 +188,54 @@
                     }
                 });
             });
+        });
+    </script>
+
+    <!-- Export Exam Schedule to Calendar (.ics) (ADDED) -->
+    <script>
+        document.getElementById('exportCalendarBtn').addEventListener('click', () => {
+            const icsContent = [
+                'BEGIN:VCALENDAR',
+                'VERSION:2.0',
+                'PRODID:-//ExamSync//Student Schedule//EN',
+                'BEGIN:VEVENT',
+                'SUMMARY:Database Systems - First Exam',
+                'DTSTART:20250114T100000',
+                'DTEND:20250114T110000',
+                'LOCATION:Main Campus - Hall B2',
+                'END:VEVENT',
+                'BEGIN:VEVENT',
+                'SUMMARY:Computer Networks - Second Exam',
+                'DTSTART:20250116T140000',
+                'DTEND:20250116T150000',
+                'LOCATION:Online (LMS)',
+                'END:VEVENT',
+                'BEGIN:VEVENT',
+                'SUMMARY:Software Engineering - Midterm',
+                'DTSTART:20250119T110000',
+                'DTEND:20250119T123000',
+                'LOCATION:IT Building - Hall 104',
+                'END:VEVENT',
+                'BEGIN:VEVENT',
+                'SUMMARY:Mobile App Development - Final Exam',
+                'DTSTART:20250129T090000',
+                'DTEND:20250129T110000',
+                'LOCATION:IT Building - Lab 3',
+                'END:VEVENT',
+                'END:VCALENDAR'
+            ].join('\r\n');
+
+            const blob = new Blob([icsContent], {
+                type: 'text/calendar;charset=utf-8'
+            });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'ExamSync-Schedule.ics';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
         });
     </script>
 </body>
